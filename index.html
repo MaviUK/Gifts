@@ -40,20 +40,14 @@ h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035e
 .ribbon{position:absolute;z-index:4;background:linear-gradient(90deg,#a76c2d,#f5d49a 27%,#e7bb6b 65%,#a0662d);box-shadow:0 2px 4px #45112763;transition:transform .9s,opacity .5s .2s}
 .ribbon.vertical{top:12px;bottom:0;width:44px;left:calc(50% - 22px);border-radius:2px;transform-origin:50% 0}
 .ribbon.horizontal{height:37px;left:-1px;right:-1px;top:93px;background:linear-gradient(180deg,#a76c2d,#f8d695 29%,#d8a65a 75%,#af7130)}
-.bow{position:absolute;z-index:5;left:50%;width:166px;height:90px;top:-44px;transform:translateX(-50%);transition:transform .85s,opacity .6s .2s;filter:drop-shadow(0 6px 4px #43151d70)}
-.loop{position:absolute;width:82px;height:53px;top:4px;border:15px solid #e6ba73;background:#c78d3720;box-shadow:inset 0 3px 7px #854f27b0,0 1px 2px #ffe5ad8c;transition:transform .35s}
-.loop.left{right:82px;border-radius:45% 60% 25% 58%;transform:rotate(23deg)}
-.loop.right{left:82px;border-radius:60% 45% 58% 25%;transform:rotate(-23deg)}
-.knot{position:absolute;top:23px;left:67px;width:33px;height:30px;border-radius:8px;background:linear-gradient(110deg,#fff1b8,#d1a05a 73%,#ad722f);transform:rotate(5deg)}
-.tail{position:absolute;z-index:-1;top:41px;width:29px;height:82px;background:linear-gradient(110deg,#ffe5aa,#bd8139);clip-path:polygon(0 0,100% 0,100% 100%,50% 83%,0 100%)}
-.tail.left{left:47px;transform:rotate(33deg)}.tail.right{right:47px;transform:rotate(-34deg)}
-.gift.drag-ribbon .bow{transition:none;transform:translateX(calc(-50% + var(--pull))) rotate(var(--angle,0deg))}
+.bow-canvas{position:absolute;z-index:5;left:50%;top:-112px;width:460px;height:215px;transform:translateX(-50%);pointer-events:none}
+.gift .ribbon{transition:none;opacity:var(--ribbon-alpha,1)}
+.gift .ribbon.vertical{transform:translate(var(--v-x,0px),var(--v-y,0px)) rotate(var(--v-tilt,0deg)) scaleY(var(--v-scale,1))}
+.gift .ribbon.horizontal{transform:translate(var(--h-x,0px),var(--h-y,0px)) rotate(var(--h-tilt,0deg))}
+.gift.untied .bow-canvas{visibility:hidden}
 .gift.drag-left .paper-left{transition:none;transform:translateX(calc(var(--pull) * -1)) rotateY(var(--angle,0deg))}
 .gift.drag-right .paper-right{transition:none;transform:translateX(var(--pull)) rotateY(var(--angle,0deg))}
 .gift.drag-lid .lid{transition:none;transform:translateY(calc(var(--lift) * -1))}
-.gift.untied .bow{transform:translate(124px,-55px) rotate(25deg);opacity:0}
-.gift.untied .ribbon.vertical{transform:translate(20px,-88px) rotate(37deg) scaleY(.75);opacity:0}
-.gift.untied .ribbon.horizontal{transform:translate(-190px,32px) rotate(-20deg);opacity:0}
 .gift.left-torn .paper-left{transform:translate(-178px,35px) rotate(-35deg) rotateY(-58deg);opacity:0}
 .gift.right-torn .paper-right{transform:translate(178px,38px) rotate(31deg) rotateY(65deg);opacity:0}
 .gift.box-open .lid{transform:translate(-68px,-115px) rotate(-28deg) rotateX(22deg);opacity:0}
@@ -109,12 +103,12 @@ h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035e
 <div class="lid"></div>
 <div class="paper-half paper-left"></div><div class="paper-half paper-right"></div>
 <div class="ribbon vertical"></div><div class="ribbon horizontal"></div>
-<div class="bow"><div class="tail left"></div><div class="tail right"></div><div class="loop left"></div><div class="loop right"></div><div class="knot"></div></div>
+<canvas class="bow-canvas" id="bowCanvas" width="920" height="430"></canvas>
 </div>
 <button id="hit" class="hit-area" aria-label="Untie the ribbon" type="button"></button>
 </div>
 <button class="action" id="advance" type="button">Untie the ribbon</button>
-<p class="hint" id="hint" aria-live="polite">Pull the bow sideways, or tap the gift.</p>
+<p class="hint" id="hint" aria-live="polite">Grab either ribbon end and pull it sideways.</p>
 <div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
 </section>
 <section id="revealed" class="reveal" hidden>
@@ -145,8 +139,56 @@ const el=id=>document.getElementById(id),gift=el('gift'),area=el('giftArea'),hit
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const decode=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
 let payload,step=0,busy=false,drag=null,ignoreClick=false;
+let bowProgress=0,bowDirection=1;
+const bow=el('bowCanvas'),ctx=bow.getContext('2d');
+const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+const mix=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+function drawBow(progress,direction=bowDirection){
+  const p=clamp(progress);bowProgress=p;bowDirection=direction;
+  // The pulled tail grows while its folded loop contracts; the opposite
+  // loop feeds through the knot next, then the freed ribbon slips away.
+  const first=ease(p/.52),second=ease((p-.23)/.47),knot=ease((p-.38)/.36),release=ease((p-.68)/.32);
+  const set=(k,v)=>gift.style.setProperty(k,v);
+  set('--ribbon-alpha',1-release);
+  set('--v-x',direction*32*release+'px');set('--v-y',-100*release+'px');
+  set('--v-tilt',direction*37*release+'deg');set('--v-scale',1-.28*release);
+  set('--h-x',direction*184*release+'px');set('--h-y',36*release+'px');set('--h-tilt',direction*23*release+'deg');
+  if(!ctx)return;
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,460,215);
+  if(p>=1)return;
+  ctx.save();ctx.translate(230+direction*47*release,96-29*release);ctx.scale(direction,1);ctx.globalAlpha=1-release;
+  // Layered strokes give the flowing satin ribbon volume and highlights.
+  function satin(path,width,alpha=1){
+    if(width<.6||alpha<=0)return;
+    ctx.save();ctx.globalAlpha*=alpha;ctx.lineCap='butt';ctx.lineJoin='round';
+    ctx.beginPath();path(ctx);
+    ctx.strokeStyle='#7d472a';ctx.lineWidth=width+2;ctx.shadowColor='#230c19a0';ctx.shadowBlur=5;ctx.shadowOffsetY=3;ctx.stroke();
+    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    const g=ctx.createLinearGradient(-30,-35,42,52);g.addColorStop(0,'#f8db99');g.addColorStop(.28,'#fff0c0');g.addColorStop(.56,'#dca24e');g.addColorStop(.8,'#fbdc91');g.addColorStop(1,'#b77a34');
+    ctx.strokeStyle=g;ctx.lineWidth=width;ctx.stroke();ctx.strokeStyle='#ffe8b077';ctx.lineWidth=Math.max(1,width*.30);ctx.stroke();ctx.restore()
+  }
+  function loop(side,amount){
+    const w=1-amount*.96,h=1-amount*.83;
+    satin(c=>{c.moveTo(side*5,1);c.bezierCurveTo(side*31*w,-14*h,side*64*w,-53*h,side*77*w,-23*h);c.bezierCurveTo(side*92*w,10*h,side*53*w,22*h,side*7,5)},19*(1-amount*.68),1-ease((amount-.91)/.09))
+  }
+  // Tail ends are drawn as continuous unrolled fabric, not moving shapes.
+  satin(c=>{c.moveTo(-4,7);c.bezierCurveTo(mix(-9,-22,second),mix(26,13,second),mix(-38,-51,second),mix(38,24,second),mix(-41,-86,second),mix(78,29,second))},23,1-release*.2);
+  satin(c=>{c.moveTo(5,7);c.bezierCurveTo(mix(11,49,first),mix(28,4,first),mix(37,104,first),mix(43,-12,first),mix(42,174,first),mix(78,15,first))},24);
+  loop(-1,second);loop(1,first);
+  const kw=35*(1-knot*.78),kh=28*(1-knot*.83);
+  ctx.save();ctx.globalAlpha*=1-knot;ctx.translate(11*knot,1);ctx.rotate(.11+.35*knot);
+  const k=ctx.createLinearGradient(-kw/2,-kh/2,kw/2,kh/2);k.addColorStop(0,'#fff1b6');k.addColorStop(.43,'#e9bf70');k.addColorStop(1,'#a96b30');ctx.fillStyle=k;ctx.strokeStyle='#a3662d';ctx.lineWidth=1;ctx.shadowColor='#38141d90';ctx.shadowBlur=4;
+  ctx.beginPath();ctx.roundRect(-kw/2,-kh/2,kw,kh,Math.min(8,kh/2));ctx.fill();ctx.stroke();ctx.restore();ctx.restore()
+}
+function finishBow(){
+  if(reduced||bowProgress>=1){drawBow(1);return Promise.resolve()}
+  const start=bowProgress,duration=Math.max(260,1550*(1-start));
+  return new Promise(resolve=>{let begin;function frame(now){begin??=now;const t=clamp((now-begin)/duration);drawBow(mix(start,1,ease(t)));if(t<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)})
+}
+drawBow(0,1);
 const stages=[
-{label:'Untie the ribbon',hint:'Pull the bow sideways, or tap the gift.',sub:'Something special is waiting inside.',cls:'untied'},
+{label:'Untie the ribbon',hint:'Grab either ribbon end and pull it sideways.',sub:'Something special is waiting inside.',cls:'untied'},
 {label:'Tear the wrapping',hint:'Swipe the wrapping to the left, or tap to tear it.',sub:'One ribbon down… what could it be?',cls:'left-torn'},
 {label:'Peel away the rest',hint:'Swipe to the right to remove the last of the paper.',sub:'It’s almost time to find out.',cls:'right-torn'},
 {label:'Lift the lid',hint:'Swipe up, or tap to open the box.',sub:'A little box… with a big surprise.',cls:'box-open'},
@@ -154,13 +196,33 @@ const stages=[
 function setStep(){const item=stages[step];advance.textContent=item.label;hit.setAttribute('aria-label',item.label);el('hint').textContent=item.hint;el('sub').textContent=item.sub;document.querySelectorAll('.progress i').forEach((p,i)=>p.classList.toggle('done',i<step))}
 function populate(){el('show').textContent=payload.show;el('venue').textContent=payload.venue;el('city').textContent=payload.city;el('date').textContent=payload.date;el('time').textContent=payload.time;el('section').textContent=payload.section;el('message').textContent=payload.message;el('signature').textContent=payload.signature;el('seats').replaceChildren(...payload.seats.map(s=>{const seat=document.createElement('span');seat.className='seat';seat.textContent=s;return seat}))}
 const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
-async function next(){if(busy||!payload||step>=stages.length)return;busy=true;drag=null;gift.classList.remove('drag-left','drag-right','drag-ribbon','drag-lid');gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');advance.disabled=true;hit.disabled=true;gift.classList.add(stages[step].cls);document.querySelectorAll('.progress i')[step].classList.add('done');await wait(step===3?1550:step===4?720:850);step++;if(step===stages.length){wrapped.hidden=true;reveal.hidden=false;celebrate();el('revealTitle').focus({preventScroll:true});window.scrollTo(0,0)}else{setStep();hit.disabled=false;advance.disabled=false}busy=false}
-function reset(){step=0;busy=false;drag=null;gift.className='gift';gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');reveal.hidden=true;wrapped.hidden=false;hit.disabled=false;advance.disabled=false;document.querySelector('.confetti').replaceChildren();setStep();advance.focus({preventScroll:true});window.scrollTo(0,0)}
+async function next(){if(busy||!payload||step>=stages.length)return;busy=true;drag=null;gift.classList.remove('drag-left','drag-right','drag-ribbon','drag-lid');gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');advance.disabled=true;hit.disabled=true;if(step===0){el('hint').textContent='Watch the bow gently unwind…';await finishBow()}gift.classList.add(stages[step].cls);document.querySelectorAll('.progress i')[step].classList.add('done');await wait(step===0?160:step===3?1550:step===4?720:850);step++;if(step===stages.length){wrapped.hidden=true;reveal.hidden=false;celebrate();el('revealTitle').focus({preventScroll:true});window.scrollTo(0,0)}else{setStep();hit.disabled=false;advance.disabled=false}busy=false}
+function reset(){step=0;busy=false;drag=null;gift.className='gift';drawBow(0,1);gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');reveal.hidden=true;wrapped.hidden=false;hit.disabled=false;advance.disabled=false;document.querySelector('.confetti').replaceChildren();setStep();advance.focus({preventScroll:true});window.scrollTo(0,0)}
 advance.addEventListener('click',next);hit.addEventListener('click',()=>{if(ignoreClick){ignoreClick=false;return}next()});
-const dragClass=['drag-ribbon','drag-left','drag-right','drag-lid',''];
-hit.addEventListener('pointerdown',e=>{if(busy||step===4)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{hit.setPointerCapture(e.pointerId)}catch{};if(dragClass[step])gift.classList.add(dragClass[step])});
-hit.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;let amount=step===1?-dx:step===2?dx:step===3?-dy:dx;gift.style.setProperty('--pull',Math.max(step===0?-100:0,Math.min(115,amount))+'px');gift.style.setProperty('--lift',Math.max(0,Math.min(115,-dy))+'px');gift.style.setProperty('--angle',(step===0?Math.max(-12,Math.min(12,amount/9)):step===1?-Math.min(38,Math.max(0,amount)/3):Math.min(38,Math.max(0,amount)/3))+'deg')});
-function stopDrag(e,cancel){if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;gift.classList.remove(...dragClass.filter(Boolean));gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');if(cancel)return;const moved=Math.hypot(dx,dy)>15,completed=step===0?Math.abs(dx)>45:step===1?dx<-45:step===2?dx>45:step===3?dy<-45:false;if(moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}if(completed)next()}
+const dragClass=['','drag-left','drag-right','drag-lid',''];
+hit.addEventListener('pointerdown',e=>{if(busy||step===4)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,progress:bowProgress,direction:0};try{hit.setPointerCapture(e.pointerId)}catch{};if(dragClass[step])gift.classList.add(dragClass[step])});
+hit.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(step===0){
+    if(!drag.direction&&Math.hypot(dx,dy)>5){drag.direction=drag.progress>.05?bowDirection:(dx<0?-1:1)}
+    if(drag.direction){const distance=Math.max(0,dx*drag.direction,dy*.62);drawBow(clamp(drag.progress+distance/145),drag.direction)}
+    return
+  }
+  let amount=step===1?-dx:step===2?dx:-dy;
+  gift.style.setProperty('--pull',Math.max(0,Math.min(115,amount))+'px');
+  gift.style.setProperty('--lift',Math.max(0,Math.min(115,-dy))+'px');
+  gift.style.setProperty('--angle',(step===1?-Math.min(38,Math.max(0,amount)/3):Math.min(38,Math.max(0,amount)/3))+'deg')
+});
+function stopDrag(e,cancel){
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,moved=Math.hypot(dx,dy)>15;
+  drag=null;gift.classList.remove(...dragClass.filter(Boolean));gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');
+  if(cancel)return;
+  if(moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}
+  if(step===0){if(moved&&bowProgress>=.84){next()}else if(moved&&bowProgress>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
+  const completed=step===1?dx<-45:step===2?dx>45:step===3?dy<-45:false;if(completed)next()
+}
 hit.addEventListener('pointerup',e=>stopDrag(e,false));hit.addEventListener('pointercancel',e=>stopDrag(e,true));
 el('reset').addEventListener('click',reset);
 el('download').addEventListener('click',()=>{const blob=new Blob([payload.pdf],{type:'application/pdf'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=payload.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)});
