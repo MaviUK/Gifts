@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#240d19">
+<meta name="color-scheme" content="light">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta property="og:title" content="A Christmas surprise for you">
 <meta property="og:description" content="A little gift, wrapped with love.">
 <title>A Christmas Surprise</title>
 <style>
-:root{color-scheme:dark;--gold:#f6d49b;--cream:#fff4e2;--pink:#edc5bf;--wine:#4d1b2b;--shadow:#10060d;--paper:#a62d41;--grain:repeating-linear-gradient(136deg,#ffeed92b 0 1px,transparent 1px 6px,transparent 6px 12px)}
+:root{color-scheme:only light;--gold:#f6d49b;--cream:#fff4e2;--pink:#edc5bf;--wine:#4d1b2b;--shadow:#10060d;--paper:#a62d41;--grain:repeating-linear-gradient(136deg,#ffeed92b 0 1px,transparent 1px 6px,transparent 6px 12px)}
 *{box-sizing:border-box}
 html{min-height:100%;background:#200d17}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 33%,#663647 0,#3c1c2e 42%,#1b0a14 85%);color:var(--cream);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -40,8 +41,8 @@ h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035e
 .ribbon{position:absolute;z-index:4;background:linear-gradient(90deg,#a76c2d,#f5d49a 27%,#e7bb6b 65%,#a0662d);box-shadow:0 2px 4px #45112763;transition:transform .9s,opacity .5s .2s}
 .ribbon.vertical{top:12px;bottom:0;width:44px;left:calc(50% - 22px);border-radius:2px;transform-origin:50% 0}
 .ribbon.horizontal{height:37px;left:-1px;right:-1px;top:93px;background:linear-gradient(180deg,#a76c2d,#f8d695 29%,#d8a65a 75%,#af7130)}
-.bow-canvas{position:absolute;z-index:5;left:50%;top:-112px;width:460px;height:215px;transform:translateX(-50%);pointer-events:none}
-.gift .ribbon{transition:none;opacity:var(--ribbon-alpha,1)}
+.bow-canvas{position:absolute;z-index:5;left:50%;top:-98px;width:460px;height:215px;transform:translateX(-50%);pointer-events:none}
+.gift .ribbon{transition:none;opacity:var(--ribbon-alpha,1);width:100%;height:100%;forced-color-adjust:none}.gift .ribbon.vertical{width:44px;height:206px}.gift .ribbon.horizontal{width:282px;height:37px}
 .gift .ribbon.vertical{transform:translate(var(--v-x,0px),var(--v-y,0px)) rotate(var(--v-tilt,0deg)) scaleY(var(--v-scale,1))}
 .gift .ribbon.horizontal{transform:translate(var(--h-x,0px),var(--h-y,0px)) rotate(var(--h-tilt,0deg))}
 .gift.untied .bow-canvas{visibility:hidden}
@@ -102,7 +103,7 @@ h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035e
 <div class="note"><div class="note-content">Something to look<br>forward to together…</div></div>
 <div class="lid"></div>
 <div class="paper-half paper-left"></div><div class="paper-half paper-right"></div>
-<div class="ribbon vertical"></div><div class="ribbon horizontal"></div>
+<canvas class="ribbon vertical" id="verticalRibbon" width="88" height="412"></canvas><canvas class="ribbon horizontal" id="horizontalRibbon" width="564" height="74"></canvas>
 <canvas class="bow-canvas" id="bowCanvas" width="920" height="430"></canvas>
 </div>
 <button id="hit" class="hit-area" aria-label="Untie the ribbon" type="button"></button>
@@ -168,14 +169,21 @@ function drawBow(progress,direction=bowDirection){
     const g=ctx.createLinearGradient(-30,-35,42,52);g.addColorStop(0,'#f8db99');g.addColorStop(.28,'#fff0c0');g.addColorStop(.56,'#dca24e');g.addColorStop(.8,'#fbdc91');g.addColorStop(1,'#b77a34');
     ctx.strokeStyle=g;ctx.lineWidth=width;ctx.stroke();ctx.strokeStyle='#ffe8b077';ctx.lineWidth=Math.max(1,width*.30);ctx.stroke();ctx.restore()
   }
-  function loop(side,amount){
-    const w=1-amount*.96,h=1-amount*.83;
-    satin(c=>{c.moveTo(side*5,1);c.bezierCurveTo(side*31*w,-14*h,side*64*w,-53*h,side*77*w,-23*h);c.bezierCurveTo(side*92*w,10*h,side*53*w,22*h,side*7,5)},19*(1-amount*.68),1-ease((amount-.91)/.09))
+  // The ribbon is one unbroken strip. Trace it from its left free end,
+  // through both shortening loops, to its right free end. Drawing one
+  // connected path prevents two visible fragments when the knot vanishes.
+  function loopPath(c,side,amount){
+    if(amount>=.995)return;
+    const w=1-amount,h=1-amount;
+    c.bezierCurveTo(side*31*w,7-21*h,side*64*w,7-60*h,side*77*w,7-30*h);
+    c.bezierCurveTo(side*92*w,7+3*h,side*53*w,7+15*h,0,7)
   }
-  // Tail ends are drawn as continuous unrolled fabric, not moving shapes.
-  satin(c=>{c.moveTo(-4,7);c.bezierCurveTo(mix(-9,-22,second),mix(26,13,second),mix(-38,-51,second),mix(38,24,second),mix(-41,-86,second),mix(78,29,second))},23,1-release*.2);
-  satin(c=>{c.moveTo(5,7);c.bezierCurveTo(mix(11,49,first),mix(28,4,first),mix(37,104,first),mix(43,-12,first),mix(42,174,first),mix(78,15,first))},24);
-  loop(-1,second);loop(1,first);
+  satin(c=>{
+    c.moveTo(mix(-41,-86,second),mix(78,29,second));
+    c.bezierCurveTo(mix(-38,-51,second),mix(38,24,second),mix(-9,-22,second),mix(26,13,second),0,7);
+    loopPath(c,-1,second);loopPath(c,1,first);
+    c.bezierCurveTo(mix(11,49,first),mix(28,4,first),mix(37,104,first),mix(43,-12,first),mix(42,174,first),mix(78,15,first))
+  },23);
   const kw=35*(1-knot*.78),kh=28*(1-knot*.83);
   ctx.save();ctx.globalAlpha*=1-knot;ctx.translate(11*knot,1);ctx.rotate(.11+.35*knot);
   const k=ctx.createLinearGradient(-kw/2,-kh/2,kw/2,kh/2);k.addColorStop(0,'#fff1b6');k.addColorStop(.43,'#e9bf70');k.addColorStop(1,'#a96b30');ctx.fillStyle=k;ctx.strokeStyle='#a3662d';ctx.lineWidth=1;ctx.shadowColor='#38141d90';ctx.shadowBlur=4;
@@ -186,6 +194,19 @@ function finishBow(){
   const start=bowProgress,duration=Math.max(260,1550*(1-start));
   return new Promise(resolve=>{let begin;function frame(now){begin??=now;const t=clamp((now-begin)/duration);drawBow(mix(start,1,ease(t)));if(t<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)})
 }
+function paintRibbonBand(id,vertical){
+  const canvas=el(id),c=canvas.getContext('2d');if(!c)return;
+  const w=canvas.width,h=canvas.height;
+  const g=vertical?c.createLinearGradient(0,0,w,0):c.createLinearGradient(0,0,0,h);
+  g.addColorStop(0,'#986024');g.addColorStop(.10,'#c58a3b');g.addColorStop(.30,'#f5d597');g.addColorStop(.48,'#fff0be');g.addColorStop(.72,'#eac076');g.addColorStop(.94,'#b67a31');g.addColorStop(1,'#8f5824');
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  // Paint a subtle satin selvage to keep the strips gold even if a mobile
+  // browser applies automatic dark-mode colour adjustments to CSS.
+  c.fillStyle='#ffe4a96e';
+  if(vertical){c.fillRect(3,0,2,h);c.fillRect(w-5,0,2,h)}
+  else{c.fillRect(0,3,w,2);c.fillRect(0,h-5,w,2)}
+}
+paintRibbonBand('verticalRibbon',true);paintRibbonBand('horizontalRibbon',false);
 drawBow(0,1);
 const stages=[
 {label:'Untie the ribbon',hint:'Grab either ribbon end and pull it sideways.',sub:'Something special is waiting inside.',cls:'untied'},
@@ -218,9 +239,9 @@ function stopDrag(e,cancel){
   if(!drag||drag.id!==e.pointerId)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,moved=Math.hypot(dx,dy)>15;
   drag=null;gift.classList.remove(...dragClass.filter(Boolean));gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');
-  if(cancel)return;
+  if(cancel){if(step===0&&bowProgress>=.68)next();return}
   if(moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}
-  if(step===0){if(moved&&bowProgress>=.84){next()}else if(moved&&bowProgress>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
+  if(step===0){if(moved&&bowProgress>=.68){next()}else if(moved&&bowProgress>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
   const completed=step===1?dx<-45:step===2?dx>45:step===3?dy<-45:false;if(completed)next()
 }
 hit.addEventListener('pointerup',e=>stopDrag(e,false));hit.addEventListener('pointercancel',e=>stopDrag(e,true));
