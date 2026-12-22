@@ -38,13 +38,7 @@ h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035e
 .paper-half:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(130deg,#ffffff15,transparent 24%,#0000000d 50%,transparent 70%,#ffffff0a);border-top:1px solid #e27f84}
 .paper-left{left:0;border-radius:6px 0 0 9px;clip-path:polygon(0 0,100% 0,94% 12%,99% 18%,92% 29%,100% 37%,94% 48%,99% 58%,92% 69%,100% 78%,93% 90%,98% 100%,0 100%);transform-origin:11% 50%}
 .paper-right{right:0;border-radius:0 6px 9px 0;clip-path:polygon(6% 0,100% 0,100% 100%,0% 100%,6% 90%,0% 79%,8% 69%,1% 58%,7% 47%,0% 37%,7% 28%,1% 17%,7% 11%);transform-origin:88% 50%}
-.ribbon{position:absolute;z-index:4;background:linear-gradient(90deg,#a76c2d,#f5d49a 27%,#e7bb6b 65%,#a0662d);box-shadow:0 2px 4px #45112763;transition:transform .9s,opacity .5s .2s}
-.ribbon.vertical{top:12px;bottom:0;width:44px;left:calc(50% - 22px);border-radius:2px;transform-origin:50% 0}
-.ribbon.horizontal{height:37px;left:-1px;right:-1px;top:93px;background:linear-gradient(180deg,#a76c2d,#f8d695 29%,#d8a65a 75%,#af7130)}
-.bow-canvas{position:absolute;z-index:5;left:50%;top:-98px;width:460px;height:215px;transform:translateX(-50%);pointer-events:none}
-.gift .ribbon{transition:none;opacity:var(--ribbon-alpha,1);width:100%;height:100%;forced-color-adjust:none}.gift .ribbon.vertical{width:44px;height:206px}.gift .ribbon.horizontal{width:282px;height:37px}
-.gift .ribbon.vertical{transform:translate(var(--v-x,0px),var(--v-y,0px)) rotate(var(--v-tilt,0deg)) scaleY(var(--v-scale,1))}
-.gift .ribbon.horizontal{transform:translate(var(--h-x,0px),var(--h-y,0px)) rotate(var(--h-tilt,0deg))}
+.bow-canvas{position:absolute;z-index:5;left:50%;top:-108px;width:500px;height:360px;transform:translateX(-50%);pointer-events:none;forced-color-adjust:none}
 .gift.untied .bow-canvas{visibility:hidden}
 .gift.drag-left .paper-left{transition:none;transform:translateX(calc(var(--pull) * -1)) rotateY(var(--angle,0deg))}
 .gift.drag-right .paper-right{transition:none;transform:translateX(var(--pull)) rotateY(var(--angle,0deg))}
@@ -103,8 +97,7 @@ h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035e
 <div class="note"><div class="note-content">Something to look<br>forward to together…</div></div>
 <div class="lid"></div>
 <div class="paper-half paper-left"></div><div class="paper-half paper-right"></div>
-<canvas class="ribbon vertical" id="verticalRibbon" width="88" height="412"></canvas><canvas class="ribbon horizontal" id="horizontalRibbon" width="564" height="74"></canvas>
-<canvas class="bow-canvas" id="bowCanvas" width="920" height="430"></canvas>
+<canvas class="bow-canvas" id="bowCanvas" width="1000" height="720"></canvas>
 </div>
 <button id="hit" class="hit-area" aria-label="Untie the ribbon" type="button"></button>
 </div>
@@ -145,68 +138,82 @@ const bow=el('bowCanvas'),ctx=bow.getContext('2d');
 const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+// Render a single fabric ribbon as a shaded, flexible strip along a
+// cubic spline. Each small section is shaded across the fabric's width.
+function sampleCurve(start,segments){
+  const points=[start];let prev=start;
+  for(const seg of segments){
+    const [a,b,end]=seg;
+    const len=Math.hypot(a[0]-prev[0],a[1]-prev[1])+Math.hypot(b[0]-a[0],b[1]-a[1])+Math.hypot(end[0]-b[0],end[1]-b[1]);
+    const n=Math.max(3,Math.ceil(len/5));
+    for(let i=1;i<=n;i++){const t=i/n,u=1-t;points.push([u*u*u*prev[0]+3*u*u*t*a[0]+3*u*t*t*b[0]+t*t*t*end[0],u*u*u*prev[1]+3*u*u*t*a[1]+3*u*t*t*b[1]+t*t*t*end[1]])}
+    prev=end
+  }
+  return points
+}
+function fabric(start,segments,widthAt,twistAt=()=>0){
+  const points=sampleCurve(start,segments);if(points.length<2)return;
+  const edges=points.map((v,i)=>{
+    const prev=points[Math.max(0,i-1)],next=points[Math.min(points.length-1,i+1)],dx=next[0]-prev[0],dy=next[1]-prev[1],len=Math.hypot(dx,dy)||1;
+    const t=i/(points.length-1),twist=twistAt(t),face=Math.cos(twist),half=widthAt(t)*(.28+.72*Math.abs(face))/2;
+    return {l:[v[0]-dy/len*half,v[1]+dx/len*half],r:[v[0]+dy/len*half,v[1]-dx/len*half],face}
+  });
+  // A continuous outline removes seams between the shaded mesh sections.
+  ctx.save();ctx.shadowColor='#30101e77';ctx.shadowBlur=5;ctx.shadowOffsetY=3;ctx.fillStyle='#b47836';
+  ctx.beginPath();ctx.moveTo(...edges[0].l);for(const q of edges)ctx.lineTo(...q.l);for(let i=edges.length-1;i>=0;i--)ctx.lineTo(...edges[i].r);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  for(let i=0;i<edges.length-1;i++){
+    const a=edges[i],b=edges[i+1],front=(a.face+b.face)/2>=0;
+    const g=ctx.createLinearGradient(a.l[0],a.l[1],a.r[0],a.r[1]);
+    g.addColorStop(0,front?'#b6813d':'#8e622f');g.addColorStop(.08,front?'#d6a75c':'#b58a4e');g.addColorStop(.28,front?'#efd19a':'#d5b17a');g.addColorStop(.67,front?'#f5d99f':'#dbbd86');g.addColorStop(.86,front?'#dcb878':'#b98f50');g.addColorStop(1,front?'#b78340':'#956632');
+    ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(...a.l);ctx.lineTo(...b.l);ctx.lineTo(...b.r);ctx.lineTo(...a.r);ctx.closePath();ctx.fill();ctx.strokeStyle=g;ctx.lineWidth=.85;ctx.lineJoin='round';ctx.stroke()
+  }
+  ctx.restore()
+}
 function drawBow(progress,direction=bowDirection){
-  const p=clamp(progress);bowProgress=p;bowDirection=direction;
-  // The pulled tail grows while its folded loop contracts; the opposite
-  // loop feeds through the knot next, then the freed ribbon slips away.
-  const first=ease(p/.52),second=ease((p-.23)/.47),knot=ease((p-.38)/.36),release=ease((p-.68)/.32);
-  const set=(k,v)=>gift.style.setProperty(k,v);
-  set('--ribbon-alpha',1-release);
-  set('--v-x',direction*32*release+'px');set('--v-y',-100*release+'px');
-  set('--v-tilt',direction*37*release+'deg');set('--v-scale',1-.28*release);
-  set('--h-x',direction*184*release+'px');set('--h-y',36*release+'px');set('--h-tilt',direction*23*release+'deg');
-  if(!ctx)return;
-  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,460,215);
+  const p=clamp(progress);bowProgress=p;bowDirection=direction;if(!ctx)return;
+  const first=ease(p/.42),second=ease((p-.18)/.44),knot=ease((p-.30)/.32),release=ease((p-.62)/.38);
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,500,360);
   if(p>=1)return;
-  ctx.save();ctx.translate(230+direction*47*release,96-29*release);ctx.scale(direction,1);ctx.globalAlpha=1-release;
-  // Layered strokes give the flowing satin ribbon volume and highlights.
-  function satin(path,width,alpha=1){
-    if(width<.6||alpha<=0)return;
-    ctx.save();ctx.globalAlpha*=alpha;ctx.lineCap='butt';ctx.lineJoin='round';
-    ctx.beginPath();path(ctx);
-    ctx.strokeStyle='#7d472a';ctx.lineWidth=width+2;ctx.shadowColor='#230c19a0';ctx.shadowBlur=5;ctx.shadowOffsetY=3;ctx.stroke();
-    ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    const g=ctx.createLinearGradient(-30,-35,42,52);g.addColorStop(0,'#f8db99');g.addColorStop(.28,'#fff0c0');g.addColorStop(.56,'#dca24e');g.addColorStop(.8,'#fbdc91');g.addColorStop(1,'#b77a34');
-    ctx.strokeStyle=g;ctx.lineWidth=width;ctx.stroke();ctx.strokeStyle='#ffe8b077';ctx.lineWidth=Math.max(1,width*.30);ctx.stroke();ctx.restore()
+  ctx.save();ctx.translate(250,120);ctx.scale(direction,1);
+  if(p<.62){
+    // The wrap stays snug to the gift while the bow is being unthreaded.
+    fabric([0,206],[[[0,145],[0,55],[0,1]]],()=>32);
+    // The pulled loop shrinks; the opposite loose end feeds back into
+    // the knot rather than separating as another strip.
+    const retreat=1-ease((p-.28)/.34),leftEnd=[mix(-40,0,1-retreat),mix(65,7,1-retreat)];
+    const seg=[[[leftEnd[0]*.8,leftEnd[1]*.55],[-12*retreat,23*retreat+7],[0,7]]];
+    function loop(side,amount){
+      if(amount>=.99)return;
+      const k=1-amount;
+      seg.push([[side*30*k,7-20*k],[side*62*k,7-57*k],[side*77*k,7-30*k]],[[side*88*k,7+6*k],[side*45*k,7+20*k],[0,7]])
+    }
+    loop(-1,second);loop(1,first);
+    seg.push([[mix(12,47,first),mix(26,0,first)],[mix(38,107,first),mix(40,-13,first)],[mix(43,174,first),mix(66,15,first)]]);
+    fabric(leftEnd,seg,()=>23,t=>.55*Math.sin(t*Math.PI*3)*(1-.4*first));
+    const kw=33*(1-knot*.8),kh=27*(1-knot*.84);
+    if(knot<.995){ctx.save();ctx.globalAlpha=1-knot;ctx.translate(7*knot,4);ctx.rotate(.10+.24*knot);
+      const g=ctx.createLinearGradient(-kw/2,-kh/2,kw/2,kh/2);g.addColorStop(0,'#fff1b6');g.addColorStop(.42,'#e9bf70');g.addColorStop(1,'#a96b30');ctx.fillStyle=g;ctx.strokeStyle='#a3662d';ctx.lineWidth=1;ctx.shadowColor='#38141d90';ctx.shadowBlur=4;
+      ctx.beginPath();ctx.moveTo(-kw*.42,-kh*.43);ctx.bezierCurveTo(-kw*.15,-kh*.53,kw*.13,-kh*.41,kw*.43,-kh*.50);ctx.bezierCurveTo(kw*.56,-kh*.18,kw*.48,kh*.22,kw*.40,kh*.43);ctx.bezierCurveTo(kw*.08,kh*.54,-kw*.17,kh*.38,-kw*.46,kh*.48);ctx.bezierCurveTo(-kw*.56,kh*.13,-kw*.51,-kh*.20,-kw*.42,-kh*.43);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(-kw*.22,-kh*.38);ctx.bezierCurveTo(-kw*.32,-kh*.05,-kw*.05,kh*.20,-kw*.13,kh*.39);ctx.strokeStyle='#fff0bc65';ctx.lineWidth=1.4;ctx.stroke();ctx.restore()
+    }
+  }else{
+    // Once the knot is free, the entire band becomes one continuous,
+    // curling ribbon. Its bottom end progressively lifts up the front
+    // of the parcel and follows the pulled end off to the side.
+    const r=release,fly=176*ease((r-.69)/.31),front=[15*r+70*r*r+fly,206*(1-r)-54*r*r],join=[100*r+fly,-43*r];
+    const end=[174+154*r+fly,15-27*r+24*Math.sin(r*Math.PI)];
+    const curves=[
+      [[front[0]-28*r,front[1]-68*(1-r)-28*r],[join[0]-36*r,join[1]+48*(1-r)+25*r],join],
+      [[join[0]+47+40*r,join[1]-11-35*r],[107+130*r+fly,-13+54*Math.sin(Math.PI*r)],end]
+    ];
+    fabric(front,curves,t=>mix(32,23,ease(t/.6)),t=>r*(1.9*Math.sin(t*Math.PI*2.1)+.5*Math.sin(t*Math.PI*4.2)))
   }
-  // The ribbon is one unbroken strip. Trace it from its left free end,
-  // through both shortening loops, to its right free end. Drawing one
-  // connected path prevents two visible fragments when the knot vanishes.
-  function loopPath(c,side,amount){
-    if(amount>=.995)return;
-    const w=1-amount,h=1-amount;
-    c.bezierCurveTo(side*31*w,7-21*h,side*64*w,7-60*h,side*77*w,7-30*h);
-    c.bezierCurveTo(side*92*w,7+3*h,side*53*w,7+15*h,0,7)
-  }
-  satin(c=>{
-    c.moveTo(mix(-41,-86,second),mix(78,29,second));
-    c.bezierCurveTo(mix(-38,-51,second),mix(38,24,second),mix(-9,-22,second),mix(26,13,second),0,7);
-    loopPath(c,-1,second);loopPath(c,1,first);
-    c.bezierCurveTo(mix(11,49,first),mix(28,4,first),mix(37,104,first),mix(43,-12,first),mix(42,174,first),mix(78,15,first))
-  },23);
-  const kw=35*(1-knot*.78),kh=28*(1-knot*.83);
-  ctx.save();ctx.globalAlpha*=1-knot;ctx.translate(11*knot,1);ctx.rotate(.11+.35*knot);
-  const k=ctx.createLinearGradient(-kw/2,-kh/2,kw/2,kh/2);k.addColorStop(0,'#fff1b6');k.addColorStop(.43,'#e9bf70');k.addColorStop(1,'#a96b30');ctx.fillStyle=k;ctx.strokeStyle='#a3662d';ctx.lineWidth=1;ctx.shadowColor='#38141d90';ctx.shadowBlur=4;
-  ctx.beginPath();ctx.roundRect(-kw/2,-kh/2,kw,kh,Math.min(8,kh/2));ctx.fill();ctx.stroke();ctx.restore();ctx.restore()
+  ctx.restore()
 }
 function finishBow(){
   if(reduced||bowProgress>=1){drawBow(1);return Promise.resolve()}
-  const start=bowProgress,duration=Math.max(260,1550*(1-start));
+  const start=bowProgress,duration=Math.max(780,1650*(1-start));
   return new Promise(resolve=>{let begin;function frame(now){begin??=now;const t=clamp((now-begin)/duration);drawBow(mix(start,1,ease(t)));if(t<1)requestAnimationFrame(frame);else resolve()}requestAnimationFrame(frame)})
 }
-function paintRibbonBand(id,vertical){
-  const canvas=el(id),c=canvas.getContext('2d');if(!c)return;
-  const w=canvas.width,h=canvas.height;
-  const g=vertical?c.createLinearGradient(0,0,w,0):c.createLinearGradient(0,0,0,h);
-  g.addColorStop(0,'#986024');g.addColorStop(.10,'#c58a3b');g.addColorStop(.30,'#f5d597');g.addColorStop(.48,'#fff0be');g.addColorStop(.72,'#eac076');g.addColorStop(.94,'#b67a31');g.addColorStop(1,'#8f5824');
-  c.fillStyle=g;c.fillRect(0,0,w,h);
-  // Paint a subtle satin selvage to keep the strips gold even if a mobile
-  // browser applies automatic dark-mode colour adjustments to CSS.
-  c.fillStyle='#ffe4a96e';
-  if(vertical){c.fillRect(3,0,2,h);c.fillRect(w-5,0,2,h)}
-  else{c.fillRect(0,3,w,2);c.fillRect(0,h-5,w,2)}
-}
-paintRibbonBand('verticalRibbon',true);paintRibbonBand('horizontalRibbon',false);
 drawBow(0,1);
 const stages=[
 {label:'Untie the ribbon',hint:'Grab either ribbon end and pull it sideways.',sub:'Something special is waiting inside.',cls:'untied'},
@@ -217,7 +224,7 @@ const stages=[
 function setStep(){const item=stages[step];advance.textContent=item.label;hit.setAttribute('aria-label',item.label);el('hint').textContent=item.hint;el('sub').textContent=item.sub;document.querySelectorAll('.progress i').forEach((p,i)=>p.classList.toggle('done',i<step))}
 function populate(){el('show').textContent=payload.show;el('venue').textContent=payload.venue;el('city').textContent=payload.city;el('date').textContent=payload.date;el('time').textContent=payload.time;el('section').textContent=payload.section;el('message').textContent=payload.message;el('signature').textContent=payload.signature;el('seats').replaceChildren(...payload.seats.map(s=>{const seat=document.createElement('span');seat.className='seat';seat.textContent=s;return seat}))}
 const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
-async function next(){if(busy||!payload||step>=stages.length)return;busy=true;drag=null;gift.classList.remove('drag-left','drag-right','drag-ribbon','drag-lid');gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');advance.disabled=true;hit.disabled=true;if(step===0){el('hint').textContent='Watch the bow gently unwind…';await finishBow()}gift.classList.add(stages[step].cls);document.querySelectorAll('.progress i')[step].classList.add('done');await wait(step===0?160:step===3?1550:step===4?720:850);step++;if(step===stages.length){wrapped.hidden=true;reveal.hidden=false;celebrate();el('revealTitle').focus({preventScroll:true});window.scrollTo(0,0)}else{setStep();hit.disabled=false;advance.disabled=false}busy=false}
+async function next(){if(busy||!payload||step>=stages.length)return;busy=true;drag=null;gift.classList.remove('drag-left','drag-right','drag-ribbon','drag-lid');gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');advance.disabled=true;hit.disabled=true;if(step===0){el('hint').textContent='Watch the ribbon slip away…';await finishBow()}gift.classList.add(stages[step].cls);document.querySelectorAll('.progress i')[step].classList.add('done');await wait(step===0?160:step===3?1550:step===4?720:850);step++;if(step===stages.length){wrapped.hidden=true;reveal.hidden=false;celebrate();el('revealTitle').focus({preventScroll:true});window.scrollTo(0,0)}else{setStep();hit.disabled=false;advance.disabled=false}busy=false}
 function reset(){step=0;busy=false;drag=null;gift.className='gift';drawBow(0,1);gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');reveal.hidden=true;wrapped.hidden=false;hit.disabled=false;advance.disabled=false;document.querySelector('.confetti').replaceChildren();setStep();advance.focus({preventScroll:true});window.scrollTo(0,0)}
 advance.addEventListener('click',next);hit.addEventListener('click',()=>{if(ignoreClick){ignoreClick=false;return}next()});
 const dragClass=['','drag-left','drag-right','drag-lid',''];
@@ -227,7 +234,7 @@ hit.addEventListener('pointermove',e=>{
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
   if(step===0){
     if(!drag.direction&&Math.hypot(dx,dy)>5){drag.direction=drag.progress>.05?bowDirection:(dx<0?-1:1)}
-    if(drag.direction){const distance=Math.max(0,dx*drag.direction,dy*.62);drawBow(clamp(drag.progress+distance/145),drag.direction)}
+    if(drag.direction){const distance=Math.max(0,dx*drag.direction,dy*.62);const progress=clamp(drag.progress+distance/145);drawBow(Math.min(progress,.62),drag.direction);if(progress>=.62){ignoreClick=true;next()}}
     return
   }
   let amount=step===1?-dx:step===2?dx:-dy;
@@ -239,9 +246,9 @@ function stopDrag(e,cancel){
   if(!drag||drag.id!==e.pointerId)return;
   const dx=e.clientX-drag.x,dy=e.clientY-drag.y,moved=Math.hypot(dx,dy)>15;
   drag=null;gift.classList.remove(...dragClass.filter(Boolean));gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');
-  if(cancel){if(step===0&&bowProgress>=.68)next();return}
+  if(cancel){if(step===0&&bowProgress>=.62)next();return}
   if(moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}
-  if(step===0){if(moved&&bowProgress>=.68){next()}else if(moved&&bowProgress>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
+  if(step===0){if(moved&&bowProgress>=.62){next()}else if(moved&&bowProgress>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
   const completed=step===1?dx<-45:step===2?dx>45:step===3?dy<-45:false;if(completed)next()
 }
 hit.addEventListener('pointerup',e=>stopDrag(e,false));hit.addEventListener('pointercancel',e=>stopDrag(e,true));
