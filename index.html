@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f4ed"><title>Digital Gifts — Create a gift</title><meta name="description" content="Create and preview personalised interactive digital gifts with animated wrapping, envelopes, letters and scratch cards."><script>/* Preserve previously sent encrypted gift links without embedding any private key. */
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#6c3454"><title>Gi.ve — Make giving an experience</title><meta name="description" content="Make giving an experience with Gi.ve. Create and preview personalised interactive presents, envelopes, sealed letters and scratch reveals."><meta property="og:site_name" content="Gi.ve"><meta property="og:title" content="Gi.ve — Make giving an experience"><meta property="og:description" content="Create a personalised digital gift they can actually unwrap."><script>/* Preserve previously sent encrypted gift links without embedding any private key. */
 if (/^#[A-Za-z0-9_-]{43}$/.test(location.hash)) location.replace('/christmas-gift.html'+location.search+location.hash);
 </script>
 <style>
@@ -22,7 +22,7 @@ if (/^#[A-Za-z0-9_-]{43}$/.test(location.hash)) location.replace('/christmas-gif
 :root{--ink:#282b38;--muted:#6b6570;--accent:#6c3454;--accent-deep:#4b203c;--line:#e7dfe6;--paper:#f9f6f9}
 html{background:#f5f0f5;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100vh}
 .site{max-width:1280px;padding:0 30px 42px}.header{padding:21px 0 18px;border-color:#e3d9e2}.brand{font:700 1.37rem/1 system-ui,sans-serif;letter-spacing:-.045em;color:var(--accent-deep);display:flex;align-items:center;gap:10px}
-.brand-mark{height:34px;width:34px;border-radius:10px;background:var(--accent);color:white;display:grid;place-items:center;font:1.2rem Georgia,serif}
+.wordmark{display:inline-block;color:var(--accent-deep);font:800 2.65rem/.9 system-ui,sans-serif;letter-spacing:-.085em;padding-right:.08em;white-space:nowrap}.wordmark .brand-dot{font:inherit;color:#b46b87}.header .brand-tagline{border-left:1px solid #decfdc;padding-left:13px;color:var(--muted);font-size:.78rem;font-weight:550;letter-spacing:0;line-height:1.25;white-space:nowrap}@media(max-width:540px){.header .brand-tagline{display:none}.wordmark{font-size:2.3rem}}
 .header .tag{color:var(--muted);font-size:.83rem;font-weight:500;letter-spacing:0;text-transform:none;border:1px solid var(--line);padding:8px 11px;background:#f9f7f9;border-radius:99px}
 .intro{margin:30px 0 21px;display:flex;justify-content:space-between;align-items:end;gap:18px}
 .intro h1{font:normal clamp(2.3rem,4.6vw,3.8rem)/1.02 Georgia,serif;letter-spacing:-.05em;color:#332438;margin:0 0 10px}
@@ -62,8 +62,8 @@ html{background:#f5f0f5;color:var(--ink);font-family:system-ui,-apple-system,Bli
 @media(max-width:760px){.site{padding:0 13px 28px}.header{padding:15px 0}.brand{font-size:1.19rem}.header .tag{font-size:.7rem;padding:6px 9px}.intro{margin:23px 0 17px}.intro h1{font-size:2.4rem}.intro p{font-size:.9rem}.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.editor-body{padding:18px 15px 12px;min-height:0}.steps{padding:8px 7px;gap:2px}.step-tab{font-size:.73rem}.editor-nav{padding:12px 15px}.format-list{grid-template-columns:1fr 1fr}.format{min-height:113px}.format .thumb{height:55px}.preview{position:static}.preview-top{padding:13px 15px}.scene{min-height:335px}.stage-surface{height:335px}.theme-list{grid-template-columns:repeat(3,minmax(0,1fr))}.step-panel h2{font-size:1.6rem}.final-card{max-height:310px}.screen-only{margin-top:10px}}
 @media(max-width:350px){.theme-list{grid-template-columns:1fr 1fr}.two-fields{grid-template-columns:1fr;gap:0}.format strong{font-size:.79rem}.step-tab{font-size:.67rem}}
 </style></head><body><main class="site">
-<header class="header"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span>Digital Gifts</div><span class="tag">Gift Studio · Beta preview</span></header>
-<div class="intro"><div><h1>Give them something to unwrap.</h1><p>Make an interactive present for someone special. Personalise the wrapping and try opening it yourself.</p></div></div>
+<header class="header"><div class="brand"><span class="wordmark" aria-label="Gi.ve">Gi<span class="brand-dot">.</span>ve</span><span class="brand-tagline">Make giving an experience.</span></div><span class="tag">Beta preview</span></header>
+<div class="intro"><div><h1>Give them something to unwrap.</h1><p>Make an interactive gift for someone special. Choose how it opens, personalise the design and try it yourself.</p></div></div>
 <div class="workspace"><section class="editor" aria-label="Gift creator">
 <nav class="steps" aria-label="Creator steps">
 <button class="step-tab active" data-step="0" type="button"><i>1</i>Gift style</button>
