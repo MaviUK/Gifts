@@ -1,162 +1,119 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#240d19">
-<meta name="color-scheme" content="light">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta property="og:title" content="A Christmas surprise for you">
-<meta property="og:description" content="A little gift, wrapped with love.">
-<title>A Christmas Surprise</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f8f4ed"><title>Digital Gifts — Create a gift</title><meta name="description" content="Create and preview personalised interactive digital gifts with animated wrapping, envelopes, letters and scratch cards."><script>/* Preserve previously sent encrypted gift links without embedding any private key. */
+if (/^#[A-Za-z0-9_-]{43}$/.test(location.hash)) location.replace('/christmas-gift.html'+location.search+location.hash);
+</script>
 <style>
-:root{color-scheme:only light;--gold:#f6d49b;--cream:#fff4e2;--pink:#edc5bf;--wine:#4d1b2b;--shadow:#10060d;--paper:#a62d41;--grain:repeating-linear-gradient(136deg,#ffeed92b 0 1px,transparent 1px 6px,transparent 6px 12px)}
-*{box-sizing:border-box}
-html{min-height:100%;background:#200d17}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 33%,#663647 0,#3c1c2e 42%,#1b0a14 85%);color:var(--cream);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button{font:inherit;cursor:pointer;touch-action:manipulation}
-[hidden]{display:none!important}
-.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.snow i{position:absolute;top:-10px;background:#fff6dbb5;width:var(--size);height:var(--size);border-radius:50%;left:var(--x);animation:snow var(--speed) linear var(--delay) infinite}
-@keyframes snow{to{transform:translate(25px,105vh);opacity:.15}}
-.stage{width:min(100%,650px);padding:32px 22px 36px;text-align:center;position:relative;z-index:1}
-.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:650;color:var(--gold)}
-h1,h2,p{margin:0}
-h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:13px 0 10px}
-.sub{font-size:1rem;line-height:1.5;color:var(--pink);min-height:1.6em}
-.gift-area{position:relative;height:350px;max-width:440px;margin:15px auto 0;display:grid;place-items:center;perspective:900px;touch-action:none;user-select:none;-webkit-user-select:none}
-.gift-area:before{content:"";position:absolute;inset:12% 0 8%;background:radial-gradient(ellipse,#ffe2ad22,transparent 67%);filter:blur(8px)}
-.floor{position:absolute;bottom:25px;width:72%;height:35px;border-radius:50%;background:#0a030b99;filter:blur(15px);z-index:0}
-.gift{position:relative;width:280px;height:218px;transform:translateY(22px);isolation:isolate;pointer-events:none;--pull:0px;--lift:0px}
-.keepsake{position:absolute;inset:42px 13px 3px;border:1px solid #c3996b;border-radius:4px 4px 10px 10px;background:linear-gradient(115deg,#ead3ad,#f5dfb8 55%,#c6a578);box-shadow:0 14px 22px #11040b80,inset -12px 0 17px #77532233}
-.keepsake:before{content:"";position:absolute;inset:15px 14px;border:1px solid #a98054aa;border-radius:4px;background:repeating-linear-gradient(45deg,#a980540a 0 1px,transparent 1px 5px)}
-.keepsake:after{content:"";position:absolute;top:11px;left:8%;width:84%;height:35px;border-radius:50%;background:#1c0c1b61;filter:blur(6px);opacity:0;transition:opacity .5s}
-.lid{position:absolute;z-index:2;left:6px;right:6px;top:17px;height:42px;transform-origin:50% 100%;border:1px solid #d0a774;background:linear-gradient(100deg,#f3d9b2,#e4cba4 55%,#ac865b);border-radius:5px 5px 1px 1px;box-shadow:0 5px 8px #8262426b;transition:transform .85s cubic-bezier(.22,.75,.25,1),opacity .65s}
-.lid:after{position:absolute;inset:8px 9px;content:"";border:1px solid #af8d6088;border-radius:3px}
-.paper-canvas{position:absolute;z-index:3;left:50%;top:-108px;width:500px;height:360px;transform:translateX(-50%);pointer-events:none;forced-color-adjust:none}
-.bow-canvas{position:absolute;z-index:5;left:50%;top:-108px;width:500px;height:360px;transform:translateX(-50%);pointer-events:none;forced-color-adjust:none}
-.gift.untied .bow-canvas{visibility:hidden}
-
-
-.gift.drag-lid .lid{transition:none;transform:translateY(calc(var(--lift) * -1))}
-
-
-.gift.box-open .lid{transform:translate(-68px,-115px) rotate(-28deg) rotateX(22deg);opacity:0}
-.gift.box-open .keepsake:after{opacity:1}
-.note{position:absolute;z-index:1;left:33px;right:33px;top:40px;height:130px;opacity:0;transform:translateY(17px) scale(.9);background:linear-gradient(130deg,#fff4dd,#e4c99f);color:#6c2936;border:1px solid #d9b277;box-shadow:0 8px 14px #2a0a1860;display:grid;place-items:center;border-radius:6px;transition:transform 1.1s cubic-bezier(.18,.8,.2,1) .3s,opacity .45s .3s}
-.note:before{content:"";position:absolute;inset:7px;border:1px solid #bd8d566b;border-radius:4px;pointer-events:none}
-.note-content{font:italic 1.13rem/1.4 Georgia,serif;padding:16px}
-.gift.box-open .note{opacity:1;transform:translateY(-101px) scale(1);z-index:3}
-.gift.note-open .note{transform:translateY(-160px) scale(1.17);opacity:0;transition:transform .7s,opacity .5s}
-.hit-area{position:absolute;inset:0;border:0;padding:0;background:transparent!important;z-index:9;border-radius:24px;width:100%;height:100%;touch-action:none;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:grab}.hit-area:active{background:transparent!important;cursor:grabbing}
-.hit-area:focus-visible{outline:2px dashed var(--gold);outline-offset:-8px}
-.action{border:0;border-radius:99px;background:linear-gradient(108deg,#ffe7b3,#d5a55f);color:#49202a;font-weight:750;padding:16px 26px;min-height:55px;box-shadow:0 7px 25px #e6b15c26;font-size:1rem;transition:transform .15s,opacity .2s}
-.action:active{transform:scale(.97)}.action:disabled{opacity:.5;cursor:default}
-.action:focus-visible,.secondary:focus-visible{outline:3px solid #fff;outline-offset:5px}
-.hint{min-height:1.45rem;color:#f3cfc6ac;font-size:.84rem;margin:12px 0 0}
-.progress{display:flex;justify-content:center;gap:6px;margin-top:17px}.progress i{width:24px;height:3px;border-radius:4px;background:#ffd8b42b;transition:background .4s}.progress i.done{background:var(--gold)}
-.reveal{position:relative;animation:arrive .8s cubic-bezier(.2,.75,.35,1) both}
-@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
-.reveal h2{font:normal clamp(1.8rem,7vw,2.6rem)/1.12 Georgia,serif;margin:12px 0 22px}
-.ticket{position:relative;padding:20px;background:#fff3dc;color:#432031;border-radius:13px;box-shadow:0 20px 50px #1b070f90;max-width:440px;margin:0 auto;border:1px solid #fff0d5}
-.ticket:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#8f593018 0 1px,transparent 1px 5px);opacity:.3;pointer-events:none}
-.ticket-inner{position:relative;border:1px solid #d2ad88;border-radius:5px;padding:26px 15px 20px}
-.ticket-head{font-size:.72rem;letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:#8d5260}
-.show{font:italic clamp(3.2rem,12vw,4.4rem)/.97 Georgia,serif;letter-spacing:-.06em;color:#8d263b;margin:17px 0 14px}
-.venue{font-size:1.03rem;font-weight:750}.city{color:#79545e;font-size:.9rem;margin:3px 0}
-.details{border-top:1px dashed #b78a78;margin-top:23px;padding-top:20px;display:grid;gap:13px}
-.date{font:1.27rem/1.2 Georgia,serif}.time{font-size:1rem;color:#764e5a;margin:5px 0 0}
-.seats{display:flex;justify-content:center;gap:10px;margin:6px 0}.seat{display:inline-block;border-radius:4px;background:#ecd0b4;border:1px solid #cba088;padding:7px 13px;font:1.15rem Georgia,serif}
-.seat-label{font-weight:650;font-size:.82rem;color:#835360}.personal{margin:24px auto 18px;color:#ffe6e2;line-height:1.5}.sign{font:italic 1.36rem Georgia,serif;color:var(--gold);margin:8px 0 0}
-.secondary{min-height:44px;margin:10px 0 0;border:1px solid #ffd69770;color:#ffe6bd;border-radius:999px;background:transparent;padding:10px 22px;font-size:.87rem}
-.footer{margin-top:14px;color:#eac5c7a8;font-size:.77rem}
-.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.confetti i{position:absolute;top:-20px;left:var(--x);width:8px;height:15px;background:var(--c);animation:fall var(--t) var(--d) ease-in both}
-@keyframes fall{to{transform:translate(var(--drift),108vh) rotate(var(--spin));opacity:0}}
-.lock{max-width:430px;margin:0 auto;padding:36px 22px;border:1px solid #b5907650;border-radius:15px;background:#331526}.lock h2{font:2rem Georgia,serif;margin:15px 0}.lock p{line-height:1.6;color:var(--pink)}
-
-.countdown-card{max-width:460px;margin:0 auto;padding:34px 23px 32px;border:1px solid #eec89148;border-radius:22px;background:radial-gradient(ellipse at 50% 2%,#6c3249a0,transparent 60%),linear-gradient(150deg,#482034e8,#2a1424f5);box-shadow:0 20px 65px #13071088}
-.countdown-card h2{font:normal clamp(2.15rem,9vw,3.15rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:14px 0;color:var(--cream)}
-.countdown-card .intro{color:var(--pink);font-size:1rem;line-height:1.55}
-.countdown-gift{font-size:3.1rem;line-height:1.2;margin:0 0 17px;filter:drop-shadow(0 6px 16px #e1b86e2c)}
-.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:27px 0 18px}
-.countdown-tile{min-width:0;border:1px solid #d9ab7540;border-radius:9px;background:#180b1755;padding:13px 2px 10px}
-.countdown-value{display:block;font:normal clamp(1.65rem,6.1vw,2.15rem)/1 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--gold)}
-.countdown-unit{display:block;color:#f1c9c1b8;font-size:.65rem;margin-top:8px;letter-spacing:.035em}
-.countdown-date{font-size:.86rem;color:#f8dbb3;font-weight:650;line-height:1.5}
-.countdown-note{font:italic 1.02rem/1.5 Georgia,serif;color:#f4d7ca;margin-top:21px}
-
-@media(max-width:380px){.stage{padding:21px 14px}.gift-area{height:295px}.gift{transform:translateY(22px) scale(.85)}.ticket{padding:12px}.ticket-inner{padding:22px 12px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.snow,.confetti{display:none}}
-</style>
-</head>
-<body>
-<div class="snow" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
-<main class="stage">
-<section id="loading" class="lock"><div class="eyebrow">A Christmas surprise</div><h2>Just a moment…</h2><p>Getting your gift ready.</p></section>
-<section id="locked" class="lock" hidden><div class="eyebrow">A Christmas surprise</div><h2>For someone special.</h2><p>This present is private. Open the full gift link you were sent to unwrap it.</p></section>
-<section id="waitForChristmas" class="countdown-card" hidden>
-<div class="countdown-gift" aria-hidden="true">🎁</div>
-<div class="eyebrow">Christmas Day · Just for you</div>
-<h2>No peeking,<br>my love.</h2>
-<p class="intro">Something special is waiting for you.<br>All will be revealed on Christmas Day.</p>
-<div class="countdown" role="timer" aria-label="Time until Christmas">
-<div class="countdown-tile"><span class="countdown-value" id="cdDays">00</span><span class="countdown-unit">Days</span></div>
-<div class="countdown-tile"><span class="countdown-value" id="cdHours">00</span><span class="countdown-unit">Hours</span></div>
-<div class="countdown-tile"><span class="countdown-value" id="cdMinutes">00</span><span class="countdown-unit">Minutes</span></div>
-<div class="countdown-tile"><span class="countdown-value" id="cdSeconds">00</span><span class="countdown-unit">Seconds</span></div>
-</div>
-<p class="countdown-date">Unlocks 25 December at midnight (UK time)</p>
-<p class="countdown-note">Good things come to those who wait… ♥</p>
+*{box-sizing:border-box}html{background:#f8f4ed;color:#30251f;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #b77b42;outline-offset:4px}[hidden]{display:none!important}
+.site{max-width:1180px;margin:0 auto;padding:26px 24px 44px}.header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e8ddd0;padding-bottom:20px}.brand{font:italic 1.65rem Georgia,serif;color:#752d42;letter-spacing:-.035em}.header span{font-size:.8rem;color:#8b7d70}
+.intro{margin:35px 0 28px}.intro h1{font:normal clamp(2.2rem,5.6vw,4rem)/1.04 Georgia,serif;letter-spacing:-.045em;margin:0 0 13px;max-width:800px}.intro p{margin:0;max-width:650px;line-height:1.6;color:#716154;font-size:1rem}
+.workspace{display:grid;grid-template-columns:260px minmax(0,1fr);gap:25px}.formats h2{font-size:.83rem;font-weight:700;margin:3px 0 14px;text-transform:uppercase;letter-spacing:.09em;color:#716154}.format-list{display:grid;gap:9px}.format{background:#fffaf5;border-radius:14px;border:1px solid #e9ddd1;text-align:left;display:flex;align-items:center;gap:13px;padding:12px;min-width:0;color:#362923}.format[aria-pressed=true]{background:#f7e4e3;border-color:#b66c76;box-shadow:0 2px 10px #43231b0b}.format strong{font-size:.97rem;display:block}.format small{font-size:.76rem;color:#78645b;display:block;margin:3px 0 0;line-height:1.3}
+.thumb{height:50px;width:56px;flex:none;display:grid;place-items:center;border-radius:9px;position:relative;overflow:hidden;background:#f1ddda}.mini{position:relative;width:34px;height:25px;border-radius:3px}.mini.present{background:linear-gradient(130deg,#a82d44,#711d34);box-shadow:0 5px 8px #7b29362f}.mini.present:before{content:"";position:absolute;left:44%;width:13%;height:100%;background:#e6bb73}.mini.present:after{content:"";position:absolute;width:100%;height:17%;background:#e6bb73;top:42%}.mini.letter{background:linear-gradient(125deg,#f8dfbd,#d4ac86);transform:rotate(-6deg);box-shadow:0 3px 6px #71472a40}.mini.letter:after{content:"";position:absolute;width:12px;height:12px;left:11px;top:6px;border-radius:50%;background:#87273d;border:1px solid #ae5562}.mini.envelope{background:#ebcda5;box-shadow:0 4px 7px #71472a23}.mini.envelope:after{content:"";position:absolute;inset:0;clip-path:polygon(0 0,100% 0,50% 62%);background:#fff0d5}.mini.scratch{background:linear-gradient(115deg,#bda175,#f4dfae,#9d7545);width:39px;height:24px;border:2px solid #f6e8ce}.mini.scratch:after{content:"";width:20px;height:10px;position:absolute;top:5px;left:8px;border:1px dashed #865b39;border-radius:5px}
+.preview{border:1px solid #e6d7c9;border-radius:24px;overflow:hidden;background:#fffaf5;box-shadow:0 20px 40px #4228130a}.preview-top{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;gap:12px}.preview-top h2{font:normal 1.23rem Georgia,serif;margin:0}.reset{border:1px solid #dfcfc0;background:transparent;border-radius:50px;padding:8px 13px;font-size:.8rem;color:#684c3b}.reset:hover{background:#f2e9dd}
+.scene{position:relative;display:grid;place-items:center;min-height:380px;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#734457 0,#43233b 48%,#25121e 100%);touch-action:none;user-select:none;-webkit-user-select:none}.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 90%,#e1b47918,transparent 60%);pointer-events:none}.stage-floor{position:absolute;height:33px;width:270px;bottom:59px;background:#190a1bcc;filter:blur(15px);border-radius:50%;z-index:0}.touch{position:absolute;inset:0;z-index:10;touch-action:none;background:transparent;border:0;padding:0;appearance:none;-webkit-tap-highlight-color:transparent;cursor:grab}.touch:active{cursor:grabbing}.touch:focus-visible{outline:2px dashed #f1d6a0;outline-offset:-8px}.stage-surface{position:relative;width:100%;height:370px;display:grid;place-items:center;perspective:1000px;pointer-events:none}
+.preview-bottom{padding:19px 20px 22px;text-align:center}.primary{background:#792f43;border:0;color:#fff8ec;border-radius:99px;padding:14px 23px;font-weight:700;font-size:.95rem;min-width:220px;min-height:48px;box-shadow:0 5px 15px #7e35452c}.primary:disabled{opacity:.5;cursor:wait}.primary:active{transform:scale(.98)}.hint{font-size:.84rem;color:#807064;margin:11px 0 0;min-height:1.3rem}.progress{display:flex;gap:6px;justify-content:center;margin-top:15px}.progress i{width:25px;height:3px;background:#eaded1;border-radius:3px;transition:background .2s}.progress i.done{background:#a95060}
+.gift{position:relative;width:280px;height:218px;transform:translateY(22px);isolation:isolate}.keepsake{position:absolute;inset:42px 13px 3px;border:1px solid #c3996b;border-radius:4px 4px 10px 10px;background:linear-gradient(115deg,#ead3ad,#f5dfb8 55%,#c6a578);box-shadow:0 14px 22px #11040b80,inset -12px 0 17px #77532233}.keepsake:before{content:"";position:absolute;inset:15px 14px;border:1px solid #a98054aa;border-radius:4px;background:repeating-linear-gradient(45deg,#a980540a 0 1px,transparent 1px 5px)}.lid{position:absolute;z-index:2;left:6px;right:6px;top:17px;height:42px;transform-origin:50% 100%;border:1px solid #d0a774;background:linear-gradient(100deg,#f3d9b2,#e4cba4 55%,#ac865b);border-radius:5px 5px 1px 1px;box-shadow:0 5px 8px #8262426b;transform:translate(calc(-68px * var(--lid,0)),calc(-115px * var(--lid,0))) rotate(calc(-28deg * var(--lid,0)));opacity:calc(1 - var(--lid,0))}.lid:after{position:absolute;inset:8px 9px;content:"";border:1px solid #af8d6088;border-radius:3px}.note{position:absolute;z-index:1;left:33px;right:33px;top:40px;height:130px;opacity:var(--lid,0);transform:translateY(calc(17px - 118px * var(--lid,0) - 58px * var(--note,0)));background:linear-gradient(130deg,#fff4dd,#e4c99f);color:#6c2936;border:1px solid #d9b277;box-shadow:0 8px 14px #2a0a1860;display:grid;place-items:center;border-radius:6px;text-align:center;font:italic 1.15rem/1.35 Georgia,serif;padding:21px}.note:before{content:"";position:absolute;inset:7px;border:1px solid #bd8d566b;border-radius:4px}.gift.note-rise .note{z-index:4}.paper-canvas,.bow-canvas{position:absolute;left:50%;top:-108px;width:500px;height:360px;transform:translateX(-50%);pointer-events:none;forced-color-adjust:none}.paper-canvas{z-index:3}.bow-canvas{z-index:5}
+.letter-object{position:relative;width:245px;height:154px;perspective:800px;transform:translateY(13px);--seal:0;--unfold:0;--unfold2:0}.letter-sheet{position:absolute;inset:0;background:linear-gradient(120deg,#faeccf,#ddbf94);border:1px solid #bc9672;box-shadow:0 15px 28px #150a1680;color:#795643}.letter-sheet:after{content:"";position:absolute;inset:11px;border:1px solid #bd967566}.letter-inside{position:absolute;inset:20px 15px 15px;display:grid;place-content:center;text-align:center;opacity:var(--unfold2);font:italic 1rem Georgia,serif;color:#7a3147}.fold{position:absolute;left:0;right:0;height:50%;transform-style:preserve-3d;border:1px solid #d4b695;background:linear-gradient(150deg,#fff2d7,#e6cb9f);box-shadow:0 2px 4px #6d422c3f;backface-visibility:visible}.fold.top{top:0;transform-origin:top;transform:rotateX(calc(180deg * var(--unfold)));z-index:3;border-bottom:1px solid #b78c68}.fold.bottom{bottom:0;transform-origin:bottom;transform:rotateX(calc(-180deg * var(--unfold2)));z-index:2;background:linear-gradient(10deg,#fff0d4,#e3c397);border-top:1px solid #bd956c}.fold:after{content:"";position:absolute;inset:7px;border:1px solid #c39a7457;pointer-events:none}.wax{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:5;opacity:calc(1 - var(--seal));filter:drop-shadow(0 3px 3px #4e112771)}.wax-piece{position:absolute;inset:0;border-radius:46% 53% 48% 49%;background:radial-gradient(circle at 33% 25%,#bd6a73,#923044 53%,#67192e 95%);border:2px solid #7c2338;box-shadow:inset 0 0 0 4px #ba50623b;display:grid;place-items:center;color:#f3b2a3;font:1.5rem Georgia,serif}.wax-left{clip-path:polygon(0 0,51% 0,47% 20%,55% 39%,46% 58%,53% 79%,49% 100%,0 100%);transform:translate(calc(-20px * var(--seal)),calc(28px * var(--seal))) rotate(calc(-20deg * var(--seal)))}.wax-right{clip-path:polygon(51% 0,100% 0,100% 100%,49% 100%,53% 79%,46% 58%,55% 39%,47% 20%);transform:translate(calc(20px * var(--seal)),calc(28px * var(--seal))) rotate(calc(20deg * var(--seal)))}
+.envelope-object{position:relative;width:270px;height:165px;transform:translateY(24px);perspective:800px;--flap:0;--slide:0}.env-back{position:absolute;inset:0;border-radius:5px;background:linear-gradient(130deg,#efdebc,#bd9c6e);box-shadow:0 15px 25px #14071070;border:1px solid #d9b98f}.env-card{position:absolute;left:14px;right:14px;top:9px;height:140px;padding:20px 16px;text-align:center;background:linear-gradient(120deg,#fff5da,#e9d3ad);border:1px solid #d6b689;border-radius:4px;transform:translateY(calc(-122px * var(--slide)));box-shadow:0 4px 10px #56311e36;color:#6c2e3c;font:italic 1.25rem/1.3 Georgia,serif;z-index:2}.env-card:before{content:"";position:absolute;inset:7px;border:1px solid #b88e6559;border-radius:3px}.env-card small{display:block;margin-top:11px;font:normal .68rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}.env-front{position:absolute;inset:0;z-index:3;background:linear-gradient(135deg,#f3d6af,#d9b285);clip-path:polygon(0 0,50% 63%,100% 0,100% 100%,0 100%);border-radius:5px;filter:drop-shadow(0 -2px 3px #51332242)}.env-front:after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,#f6e1bd,#ebcba3);clip-path:polygon(0 100%,50% 37%,100% 100%)}.env-flap{position:absolute;top:0;left:0;right:0;height:108px;z-index:4;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(155deg,#fce6bc,#d3ad7d);transform-origin:top center;transform:rotateX(calc(179deg * var(--flap)));filter:drop-shadow(0 4px 2px #5334214f)}.env-open .env-flap{z-index:1}
+.scratch-object{width:285px;padding:17px;border:1px solid #d0ab83;border-radius:12px;background:linear-gradient(125deg,#fff0d3,#e4c49d);box-shadow:0 15px 25px #10071077;color:#753447;text-align:center;transform:rotate(-2deg)}.scratch-object .label{font-size:.66rem;letter-spacing:.15em;text-transform:uppercase;font-weight:750;margin:0 0 10px;color:#91604d}.scratch-window{height:113px;position:relative;background:#f9e9cb;border:1px solid #cba572;border-radius:7px;overflow:hidden;display:grid;place-items:center}.scratch-message{font:italic 1.45rem/1.1 Georgia,serif;max-width:190px}.scratch-layer{position:absolute;inset:0;width:100%;height:100%;touch-action:none}.scratch-caption{font-size:.68rem;margin:12px 0 0;color:#976c53}
+.final-card{width:min(82%,325px);max-width:325px;text-align:center;background:linear-gradient(145deg,#fff1d9,#eed3ac);padding:30px 19px;border-radius:10px;border:1px solid #dec196;box-shadow:0 17px 30px #1707129c;color:#702b40;position:relative;animation:appear .55s cubic-bezier(.2,.7,.3,1) both}.final-card:before{content:"";position:absolute;inset:8px;border:1px solid #c9a27b;border-radius:6px;pointer-events:none}.final-card small{color:#a05b5b;letter-spacing:.16em;font-weight:700;font-size:.65rem;text-transform:uppercase}.final-card h3{font:italic clamp(2rem,6vw,2.75rem)/1 Georgia,serif;letter-spacing:-.06em;margin:17px 0 15px}.final-card p{font-size:.86rem;line-height:1.55;color:#865956;margin:0}.final-card .from{font:italic 1.05rem Georgia,serif;margin-top:19px;color:#8e4650}@keyframes appear{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
+@media(max-width:760px){.site{padding:17px 14px 30px}.header{padding-bottom:14px}.brand{font-size:1.45rem}.intro{margin:23px 0 19px}.intro h1{font-size:2.3rem}.intro p{font-size:.91rem}.workspace{display:flex;flex-direction:column;gap:12px}.formats h2{margin:0 0 8px}.format-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.format{padding:8px;gap:8px}.format strong{font-size:.83rem}.format small{display:none}.thumb{width:42px;height:36px}.preview{border-radius:17px}.preview-top{padding:12px 14px}.scene{min-height:320px}.stage-surface{height:320px;transform:scale(.88)}.stage-floor{bottom:46px;width:220px}.preview-bottom{padding:14px 12px 16px}.hint{font-size:.78rem}.reset{padding:7px 10px}.preview-top h2{font-size:1.1rem}.primary{min-width:200px;min-height:46px}.header span{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Creator experience */
+:root{--ink:#282b38;--muted:#6b6570;--accent:#6c3454;--accent-deep:#4b203c;--line:#e7dfe6;--paper:#f9f6f9}
+html{background:#f5f0f5;color:var(--ink);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{min-height:100vh}
+.site{max-width:1280px;padding:0 30px 42px}.header{padding:21px 0 18px;border-color:#e3d9e2}.brand{font:700 1.37rem/1 system-ui,sans-serif;letter-spacing:-.045em;color:var(--accent-deep);display:flex;align-items:center;gap:10px}
+.brand-mark{height:34px;width:34px;border-radius:10px;background:var(--accent);color:white;display:grid;place-items:center;font:1.2rem Georgia,serif}
+.header .tag{color:var(--muted);font-size:.83rem;font-weight:500;letter-spacing:0;text-transform:none;border:1px solid var(--line);padding:8px 11px;background:#f9f7f9;border-radius:99px}
+.intro{margin:30px 0 21px;display:flex;justify-content:space-between;align-items:end;gap:18px}
+.intro h1{font:normal clamp(2.3rem,4.6vw,3.8rem)/1.02 Georgia,serif;letter-spacing:-.05em;color:#332438;margin:0 0 10px}
+.intro p{max-width:580px;font-size:1rem;color:var(--muted);line-height:1.55}.workspace{grid-template-columns:minmax(330px, 435px) minmax(0,1fr);gap:25px;align-items:start}
+.editor{border:1px solid var(--line);border-radius:20px;background:white;box-shadow:0 12px 30px #41283a08;overflow:hidden}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:15px 15px 13px;border-bottom:1px solid var(--line);background:#fdfbfd}
+.step-tab{border:0;background:none;border-radius:9px;display:flex;align-items:center;flex-direction:column;gap:5px;color:var(--muted);padding:8px 2px;font-size:.76rem;font-weight:650}
+.step-tab i{border:1px solid #ded1dc;border-radius:50%;width:23px;height:23px;display:grid;place-items:center;font-style:normal;font-size:.76rem;background:white}
+.step-tab.active{background:#efe2ed;color:var(--accent-deep)}.step-tab.active i,.step-tab.complete i{background:var(--accent);border-color:var(--accent);color:white}
+.editor-body{padding:23px 21px 18px;min-height:390px}.step-panel h2{font:normal 1.85rem/1.1 Georgia,serif;letter-spacing:-.035em;margin:0 0 7px;color:#38283b}
+.panel-desc{color:var(--muted);font-size:.92rem;line-height:1.45;margin:0 0 18px}.field{display:block;margin:14px 0}.field>span,.field-label{display:block;color:#3b303f;font-weight:650;font-size:.85rem;margin-bottom:7px}
+.field input:not([type=file]),.field select,.field textarea{width:100%;border:1px solid #ddd3dd;border-radius:10px;padding:12px 13px;font:inherit;font-size:1rem;color:var(--ink);background:#fdfbfd;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#956482;box-shadow:0 0 0 3px #b98bb129}.field textarea{min-height:100px;resize:vertical}.field input[type=file]{display:block;max-width:100%;font-size:.85rem;line-height:1.7}
+.field input[type=file]::file-selector-button{border:1px solid var(--line);padding:9px 11px;border-radius:8px;background:#f0e6ef;color:var(--accent);font-weight:650;margin-right:10px;font:inherit;cursor:pointer}
+.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formats h2{font:600 .85rem/1.2 system-ui;color:var(--muted);text-transform:none;letter-spacing:0;margin:0 0 10px}
+.format-list{grid-template-columns:1fr 1fr;gap:10px}.format{width:100%;min-width:0;display:flex;flex-direction:column;text-align:left;align-items:stretch;gap:8px;padding:10px;border:1px solid #e5dbe3;border-radius:12px;background:#fff;min-height:132px;box-shadow:none}
+.format[aria-pressed=true]{border:2px solid #925f84;padding:9px;background:#f5eaf3;box-shadow:0 0 0 2px #c9aec522}.format .thumb{height:70px;width:100%;border-radius:8px}.format strong{font-size:.86rem;line-height:1.1;color:#443045;display:block}.format small{font-size:.75rem;line-height:1.2;color:#776b75;display:block;margin-top:5px}.mini{transform:scale(1.35)}
+.theme-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.theme-chip{padding:8px 5px 9px;border:1px solid var(--line);border-radius:12px;background:#fff;display:grid;gap:6px;justify-items:center;color:#4d404d;font-weight:600;font-size:.78rem;text-align:center}
+.theme-chip[aria-pressed=true]{border:2px solid #956482;padding:7px 4px 8px;background:#f8edf6}.swatch{width:100%;height:45px;border-radius:7px;background:var(--swatch);position:relative;overflow:hidden}.swatch:before{content:"";position:absolute;left:44%;width:12%;height:100%;background:linear-gradient(90deg,#f3d29a,#f9e2b3,#ba8c4d)}.swatch:after{content:"";position:absolute;top:43%;height:15%;width:100%;left:0;background:linear-gradient(#f3d29a,#f9e2b3,#ba8c4d)}
+.editor-nav{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding:15px 21px;background:#fdfbfd}
+.next-btn,.back-btn,.small-btn{border:0;border-radius:10px;padding:12px 17px;font:650 .94rem system-ui;min-height:45px;cursor:pointer}.next-btn{background:var(--accent);color:white;flex:1}.back-btn{background:#eee6ed;color:var(--accent-deep)}.back-btn:disabled{opacity:.35;cursor:not-allowed}.small-btn{background:#f2e9ef;color:var(--accent);min-height:36px;padding:8px 13px;font-size:.85rem}
+.preview{border-color:#ded2db;border-radius:20px;position:sticky;top:15px;background:#fff;box-shadow:0 12px 30px #41283a09}.preview-top{padding:16px 20px}.preview-top h2{font:normal 1.4rem Georgia,serif;color:#38283b}
+.preview-top .label{display:block;color:#80717c;font-size:.74rem;margin-bottom:3px;font-weight:650}.reset{border:1px solid var(--line);border-radius:9px;background:#faf5f9;color:var(--accent);padding:9px 12px;font-weight:650}
+.scene{--body-start:#734457;--body-mid:#43233b;--body-end:#25121e;background:radial-gradient(ellipse at 50% 40%,var(--body-start) 0,var(--body-mid) 48%,var(--body-end) 100%);min-height:400px}
+.scene[data-theme=emerald]{--body-start:#477565;--body-mid:#1b493b;--body-end:#0d2c24}.scene[data-theme=midnight]{--body-start:#456c99;--body-mid:#263c61;--body-end:#111e38}.scene[data-theme=rose]{--body-start:#9b6679;--body-mid:#683f58;--body-end:#392338}.scene[data-theme=gold]{--body-start:#9b7951;--body-mid:#60472b;--body-end:#382819}.scene[data-theme=violet]{--body-start:#7866a3;--body-mid:#493c77;--body-end:#292344}
+.scene[data-theme=emerald] .env-front,.scene[data-theme=emerald] .env-flap,.scene[data-theme=emerald] .fold{background:#98ba9f}
+.scene[data-theme=midnight] .env-front,.scene[data-theme=midnight] .env-flap,.scene[data-theme=midnight] .fold{background:#a4b9db}
+.scene[data-theme=rose] .env-front,.scene[data-theme=rose] .env-flap,.scene[data-theme=rose] .fold{background:#e7bec9}
+.scene[data-theme=gold] .env-front,.scene[data-theme=gold] .env-flap,.scene[data-theme=gold] .fold{background:#d9bc91}
+.scene[data-theme=violet] .env-front,.scene[data-theme=violet] .env-flap,.scene[data-theme=violet] .fold{background:#c8bce9}
+.scene[data-theme=emerald] .scratch-object{background:#d6e7d5}.scene[data-theme=midnight] .scratch-object{background:#d0dff6}.scene[data-theme=rose] .scratch-object{background:#f2d6d8}.scene[data-theme=violet] .scratch-object{background:#e4dcf4}
+.primary{background:var(--accent);min-width:min(100%,220px)}.preview-bottom{padding:15px 18px 19px}.preview-bottom .hint{color:#746775}.preview-bottom .progress i.done{background:#945b84}
+.final-card{max-width:355px;max-height:355px;overflow:auto;overscroll-behavior:contain;text-wrap:pretty}.final-card h3{font-style:normal;overflow-wrap:anywhere;line-height:1.06}.final-card p{overflow-wrap:anywhere;white-space:pre-wrap}.final-card img{display:block;width:100%;max-height:112px;object-fit:contain;border-radius:6px;margin:12px 0}.final-card .file-link{display:inline-block;font:650 .85rem system-ui;color:#6d3654;border:1px solid #c09b91;padding:8px 11px;border-radius:7px;margin-top:12px;text-decoration:none;position:relative;z-index:2}.scene.revealed{touch-action:auto}
+.review-card{display:grid;gap:9px;margin:12px 0 17px;background:#f9f4f8;border:1px solid #e7dbe4;border-radius:12px;padding:14px;font-size:.87rem}.review-card div{display:flex;justify-content:space-between;gap:12px}.review-card span{color:#736574;overflow-wrap:anywhere}.review-card b{text-align:right;overflow-wrap:anywhere}
+.notice{color:#635569;background:#f5edf5;border:1px solid #e6d7e5;border-radius:10px;padding:13px;font-size:.83rem;line-height:1.45;margin:12px 0}.file-status{font-size:.8rem;line-height:1.4;color:#695a67;margin-top:6px}.file-status.error{color:#a53b51}.editor-nav [hidden],.step-panel[hidden],.final-card [hidden],#hit[hidden]{display:none!important}
+.screen-only{font-size:.78rem;color:#776b75;text-align:center;margin:15px 0 0}
+@media(max-width:760px){.site{padding:0 13px 28px}.header{padding:15px 0}.brand{font-size:1.19rem}.header .tag{font-size:.7rem;padding:6px 9px}.intro{margin:23px 0 17px}.intro h1{font-size:2.4rem}.intro p{font-size:.9rem}.workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}.editor-body{padding:18px 15px 12px;min-height:0}.steps{padding:8px 7px;gap:2px}.step-tab{font-size:.73rem}.editor-nav{padding:12px 15px}.format-list{grid-template-columns:1fr 1fr}.format{min-height:113px}.format .thumb{height:55px}.preview{position:static}.preview-top{padding:13px 15px}.scene{min-height:335px}.stage-surface{height:335px}.theme-list{grid-template-columns:repeat(3,minmax(0,1fr))}.step-panel h2{font-size:1.6rem}.final-card{max-height:310px}.screen-only{margin-top:10px}}
+@media(max-width:350px){.theme-list{grid-template-columns:1fr 1fr}.two-fields{grid-template-columns:1fr;gap:0}.format strong{font-size:.79rem}.step-tab{font-size:.67rem}}
+</style></head><body><main class="site">
+<header class="header"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span>Digital Gifts</div><span class="tag">Gift Studio · Beta preview</span></header>
+<div class="intro"><div><h1>Give them something to unwrap.</h1><p>Make an interactive present for someone special. Personalise the wrapping and try opening it yourself.</p></div></div>
+<div class="workspace"><section class="editor" aria-label="Gift creator">
+<nav class="steps" aria-label="Creator steps">
+<button class="step-tab active" data-step="0" type="button"><i>1</i>Gift style</button>
+<button class="step-tab" data-step="1" type="button"><i>2</i>Design</button>
+<button class="step-tab" data-step="2" type="button"><i>3</i>Message</button>
+<button class="step-tab" data-step="3" type="button"><i>4</i>Review</button>
+</nav>
+<div class="editor-body">
+<section class="step-panel" data-panel="0"><h2>Choose a gift style</h2><p class="panel-desc">How should your recipient open their surprise?</p>
+<div class="formats"><div class="format-list" role="group" aria-label="Gift packaging styles">
+<button class="format" data-format="present" aria-pressed="true" type="button"><span class="thumb"><span class="mini present"></span></span><span><strong>Wrapped present</strong><small>Ribbon, paper &amp; lid</small></span></button>
+<button class="format" data-format="letter" aria-pressed="false" type="button"><span class="thumb"><span class="mini letter"></span></span><span><strong>Sealed letter</strong><small>Wax seal &amp; folds</small></span></button>
+<button class="format" data-format="envelope" aria-pressed="false" type="button"><span class="thumb"><span class="mini envelope"></span></span><span><strong>Gift envelope</strong><small>Flap &amp; card</small></span></button>
+<button class="format" data-format="scratch" aria-pressed="false" type="button"><span class="thumb"><span class="mini scratch"></span></span><span><strong>Scratch reveal</strong><small>Reveal a hidden message</small></span></button>
+</div></div>
+<label class="field"><span>Occasion</span><select id="occasion"><option>Just because</option><option>Birthday</option><option>Christmas</option><option>Anniversary</option><option>Valentine's Day</option><option>Wedding</option><option>Congratulations</option><option>Thank you</option><option>Mother's Day</option><option>Father's Day</option><option>Get well soon</option><option>Graduation</option></select></label>
 </section>
-<section id="wrapped" hidden>
-<div class="eyebrow">Christmas Day · Just for you</div>
-<h1 id="heading">Merry Christmas,<br>my love.</h1>
-<p class="sub" id="sub">Something special is waiting inside.</p>
-<div class="gift-area" id="giftArea">
-<div class="floor"></div>
-<div class="gift" id="gift" aria-hidden="true">
-<div class="keepsake"></div>
-<div class="note"><div class="note-content">Something to look<br>forward to together…</div></div>
-<div class="lid"></div>
-<canvas class="paper-canvas" id="paperCanvas" width="1000" height="720"></canvas>
-<canvas class="bow-canvas" id="bowCanvas" width="1000" height="720"></canvas>
-</div>
-<button id="hit" class="hit-area" aria-label="Untie the ribbon" type="button"></button>
-</div>
-<button class="action" id="advance" type="button">Untie the ribbon</button>
-<p class="hint" id="hint" aria-live="polite">Grab either ribbon end and pull it sideways.</p>
-<div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<section class="step-panel" data-panel="1" hidden><h2>Make it yours</h2><p class="panel-desc">Choose a look for the packaging and reveal.</p><div class="field-label">Colour palette</div><div class="theme-list" role="group" aria-label="Gift colour palette">
+<button type="button" class="theme-chip" data-theme="burgundy" aria-pressed="true"><span class="swatch" style="--swatch:linear-gradient(135deg,#bc526e,#7c233e)"></span>Burgundy</button>
+<button type="button" class="theme-chip" data-theme="emerald" aria-pressed="false"><span class="swatch" style="--swatch:linear-gradient(135deg,#78a78d,#174b37)"></span>Emerald</button>
+<button type="button" class="theme-chip" data-theme="midnight" aria-pressed="false"><span class="swatch" style="--swatch:linear-gradient(135deg,#7591c0,#213b68)"></span>Midnight</button>
+<button type="button" class="theme-chip" data-theme="rose" aria-pressed="false"><span class="swatch" style="--swatch:linear-gradient(135deg,#edb5c4,#a65478)"></span>Rose</button>
+<button type="button" class="theme-chip" data-theme="gold" aria-pressed="false"><span class="swatch" style="--swatch:linear-gradient(135deg,#e7c283,#9c7039)"></span>Gold</button>
+<button type="button" class="theme-chip" data-theme="violet" aria-pressed="false"><span class="swatch" style="--swatch:linear-gradient(135deg,#ac96e2,#574083)"></span>Violet</button>
+</div><label class="field"><span>Wrapping pattern</span><select id="pattern"><option value="plain">Satin texture</option><option value="dots">Metallic dots</option><option value="stripes">Diagonal stripes</option><option value="stars">Tiny stars</option></select></label><p class="file-status">Patterns apply to the wrapped present; palettes also coordinate letters, envelopes and scratch reveals.</p></section>
+<section class="step-panel" data-panel="2" hidden><h2>Write your surprise</h2><p class="panel-desc">Add the words and optional attachment that they'll discover.</p>
+<div class="two-fields"><label class="field"><span>To</span><input id="recipient" placeholder="Their name" maxlength="45"></label><label class="field"><span>From</span><input id="sender" placeholder="Your name" maxlength="45"></label></div>
+<label class="field"><span>Surprise title</span><input id="giftTitle" value="A weekend away!" placeholder="We're going on an adventure!" maxlength="65"></label>
+<label class="field"><span>Message</span><textarea id="giftMessage" maxlength="360" placeholder="Something to look forward to together…">Two days to explore somewhere new, make memories and enjoy a little time together.</textarea></label>
+<label class="field"><span>Optional image or PDF (up to 10 MB)</span><input id="attachment" type="file" accept="image/png,image/jpeg,image/webp,application/pdf"></label><div class="file-status" id="fileStatus" aria-live="polite">Files stay on your device in this preview.</div><button class="small-btn" type="button" id="removeFile" hidden>Remove attachment</button>
 </section>
-<section id="revealed" class="reveal" hidden>
-<div class="eyebrow">Your Christmas surprise</div>
-<h2 id="revealTitle" tabindex="-1">We're going to the theatre!</h2>
-<div class="ticket">
-<div class="ticket-inner">
-<p class="ticket-head">Two tickets to see</p>
-<h3 class="show" id="show" style="margin-top:17px;margin-bottom:14px"></h3>
-<p class="venue" id="venue"></p><p class="city" id="city"></p>
-<div class="details">
-<div><p class="date" id="date"></p><p class="time" id="time"></p></div>
-<div><p class="seat-label" id="section"></p><div class="seats" id="seats"></div></div>
-</div>
-</div>
-</div>
-<div class="personal"><p id="message"></p><p class="sign" id="signature"></p></div>
-<button class="action" id="download" type="button">Download our tickets (PDF)</button><br>
-<button class="secondary" id="reset" type="button">Wrap it back up</button>
-<p class="footer">Both original theatre tickets are included.</p>
+<section class="step-panel" data-panel="3" hidden><h2>Ready to try it?</h2><p class="panel-desc">Open your gift exactly as a recipient would. You can wrap it again at any time.</p>
+<div class="review-card"><div><span>Gift style</span><b id="reviewStyle"></b></div><div><span>Occasion</span><b id="reviewOccasion"></b></div><div><span>Colour</span><b id="reviewTheme"></b></div><div><span>To</span><b id="reviewRecipient"></b></div><div><span>Attachment</span><b id="reviewFile"></b></div></div>
+<button class="next-btn" type="button" id="previewGift" style="width:100%">Open a fresh preview</button><div class="notice">This is a creator preview. Private delivery links and scheduled opening will be added once secure storage and server-side release are connected. Nothing is uploaded or sent.</div>
 </section>
-<noscript><p>Open this gift in a browser with JavaScript enabled.</p></noscript>
-</main>
-<script src="gift-data.js"></script>
-<script>
+</div><div class="editor-nav"><button type="button" class="back-btn" id="backStep" disabled>Back</button><button type="button" class="next-btn" id="nextStep">Continue</button></div></section>
+<section class="preview" aria-labelledby="formatTitle"><div class="preview-top"><div><span class="label">LIVE RECIPIENT PREVIEW</span><h2 id="formatTitle">Wrapped present</h2></div><button class="reset" id="reset" type="button">Wrap again</button></div>
+<div class="scene" id="scene" data-theme="burgundy"><div class="stage-floor" aria-hidden="true"></div><div class="stage-surface" id="surface" aria-hidden="true">
+<div class="gift" id="present"><div class="keepsake"></div><div class="note">A little something<br>just for you…</div><div class="lid"></div><canvas class="paper-canvas" id="paperCanvas" width="1000" height="720"></canvas><canvas class="bow-canvas" id="bowCanvas" width="1000" height="720"></canvas></div>
+<div class="letter-object" id="letter" hidden><div class="letter-sheet"><div class="letter-inside">A little surprise<br>from someone who cares.</div></div><div class="fold top"></div><div class="fold bottom"></div><div class="wax"><div class="wax-piece wax-left">♥</div><div class="wax-piece wax-right">♥</div></div></div>
+<div class="envelope-object" id="envelope" hidden><div class="env-back"></div><div class="env-card">An adventure awaits<small>A gift for you</small></div><div class="env-front"></div><div class="env-flap"></div></div>
+<div class="scratch-object" id="scratch" hidden><p class="label">Your special surprise</p><div class="scratch-window"><div class="scratch-message">A weekend away!</div><canvas class="scratch-layer" id="scratchCanvas" width="500" height="226"></canvas></div><p class="scratch-caption">Made just for you</p></div>
+<div class="final-card" id="reveal" hidden tabindex="-1"><small id="revealTo">A surprise for you</small><h3 id="revealTitle">A weekend away!</h3><p id="revealMessage">Two days to explore somewhere new, make memories and enjoy a little time together.</p><img id="revealImage" alt="Gift attachment" hidden><a id="revealFile" class="file-link" download hidden>Download gift attachment</a><p id="revealFrom" class="from">With love ♥</p></div>
+</div><button class="touch" id="hit" aria-label="Untie the ribbon" type="button"></button></div>
+<div class="preview-bottom"><button class="primary" id="advance" type="button">Untie the ribbon</button><p class="hint" id="hint" aria-live="polite">Pull either end of the ribbon sideways.</p><div class="progress" id="progress" aria-hidden="true"></div></div>
+</section></div>
+</main><script>
 'use strict';
-const el=id=>document.getElementById(id),gift=el('gift'),area=el('giftArea'),hit=el('hit'),wrapped=el('wrapped'),reveal=el('revealed'),advance=el('advance');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const decode=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
-let payload,step=0,busy=false,drag=null,ignoreClick=false;
-let bowProgress=0,bowDirection=1,bowTarget=0,bowFrame=0,bowFrameTime=0;
-const bow=el('bowCanvas'),ctx=bow.getContext('2d');
+const el=id=>document.getElementById(id),bow=el('bowCanvas'),ctx=bow.getContext('2d');
+let bowProgress=0,bowDirection=1;
 const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
 const mix=(a,b,t)=>a+(b-a)*t;
 const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
@@ -237,34 +194,6 @@ function drawBow(progress,direction=bowDirection){
   }
   ctx.restore()
 }
-function stopBowFrame(){
-  if(bowFrame){cancelAnimationFrame(bowFrame);bowFrame=0}
-  bowFrameTime=0
-}
-function aimBow(target,direction){
-  bowTarget=clamp(target);bowDirection=direction;
-  if(reduced){drawBow(bowTarget,direction);return}
-  if(bowFrame)return;
-  function follow(now){
-    bowFrame=0;
-    const dt=bowFrameTime?Math.min(34,now-bowFrameTime):16;bowFrameTime=now;
-    const delta=bowTarget-bowProgress;
-    if(Math.abs(delta)<.0015){drawBow(bowTarget);bowFrameTime=0;return}
-    drawBow(bowProgress+delta*(1-Math.exp(-dt/25)));
-    bowFrame=requestAnimationFrame(follow)
-  }
-  bowFrame=requestAnimationFrame(follow)
-}
-function finishBow(){
-  stopBowFrame();
-  if(reduced||bowProgress>=1){drawBow(1);bowTarget=1;return Promise.resolve()}
-  const start=bowProgress,duration=Math.max(850,1650*(1-start));
-  return new Promise(resolve=>{let begin;function frame(now){begin??=now;const t=clamp((now-begin)/duration);const motion=start>.03?1.15*t+.7*t*t-.85*t*t*t:ease(t);drawBow(mix(start,1,motion));if(t<1)requestAnimationFrame(frame);else{bowTarget=1;resolve()}}requestAnimationFrame(frame)})
-}
-
-// The paper is one continuous sheet until it tears. Each side has a
-// matching irregular fracture line, and the free portion curls over
-// the still-attached paper, exposing its pale unprinted reverse.
 const paper=el('paperCanvas'),pc=paper.getContext('2d');
 const paperState=[0,0],paperGoal=[0,0];
 let paperFrame=0,paperTime=0,paperSide=0;
@@ -273,16 +202,31 @@ const tornEdge=[-2,1,-3,2,0,-4,2,5,-2,0,-5,1,3,-2,5,-1,-4,3,0,4,-2,2,-3,1,-4,3,1
 function seam(y){const i=clamp(y/PH,0,1)*(tornEdge.length-1),a=Math.floor(i);return PW/2+mix(tornEdge[a],tornEdge[Math.min(a+1,tornEdge.length-1)],i-a)}
 const paperRows=Array.from({length:69},(_,i)=>i*PH/68);
 let printTexture;
+const palettes={
+ burgundy:['#ba3c50','#a92c43','#8a2339','#721b31'],
+ emerald:['#428f6b','#377e5a','#245c40','#173d2d'],
+ midnight:['#5579ac','#3f5e93','#2c4979','#21345a'],
+ rose:['#de98ab','#ca7792','#a65b7b','#893e62'],
+ gold:['#dbb16e','#c69a58','#a5783e','#805625'],
+ violet:['#9781cb','#8067b6','#67509a','#4b377b']
+};
+let chosenTheme='burgundy',chosenPattern='plain';
 function makePrint(){
   const c=document.createElement('canvas');c.width=PW*2;c.height=PH*2;
   const q=c.getContext('2d');q.scale(2,2);
   const g=q.createLinearGradient(0,0,PW,PH);
-  g.addColorStop(0,'#ba3c50');g.addColorStop(.35,'#a92c43');g.addColorStop(.68,'#8a2339');g.addColorStop(1,'#721b31');q.fillStyle=g;q.fillRect(0,0,PW,PH);
+  const colors=palettes[chosenTheme];g.addColorStop(0,colors[0]);g.addColorStop(.35,colors[1]);g.addColorStop(.68,colors[2]);g.addColorStop(1,colors[3]);q.fillStyle=g;q.fillRect(0,0,PW,PH);
   const light=q.createRadialGradient(68,54,5,110,95,184);light.addColorStop(0,'#ffb4a41d');light.addColorStop(1,'#35071910');q.fillStyle=light;q.fillRect(0,0,PW,PH);
   // Very fine diagonal fibre in the paper's printed surface.
   q.lineWidth=.4;q.strokeStyle='#ffd0bb12';
   for(let i=-PH;i<PW;i+=4){q.beginPath();q.moveTo(i,0);q.lineTo(i+PH,PH);q.stroke()}
   const crease=q.createLinearGradient(0,28,0,43);crease.addColorStop(0,'#ffe1ca00');crease.addColorStop(.35,'#ffe1ca12');crease.addColorStop(.47,'#4d122b60');crease.addColorStop(.59,'#ef7a742d');crease.addColorStop(1,'#ef7a7400');q.fillStyle=crease;q.fillRect(0,28,PW,15);
+  // Add a print, rather than a new animation, to the same physical paper texture.
+  q.save();q.fillStyle='#fff1cfb0';q.strokeStyle='#fff1cf80';
+  if(chosenPattern==='dots'){for(let y=12;y<PH;y+=20)for(let x=12;x<PW;x+=20){q.beginPath();q.arc(x+(y%40?0:10),y,1.4,0,Math.PI*2);q.fill()}}
+  if(chosenPattern==='stripes'){q.lineWidth=1.8;for(let x=-PH;x<PW;x+=17){q.beginPath();q.moveTo(x,0);q.lineTo(x+PH,PH);q.stroke()}}
+  if(chosenPattern==='stars'){for(let y=15;y<PH;y+=31)for(let x=15;x<PW;x+=31){q.beginPath();for(let k=0;k<10;k++){let a=k*Math.PI/5-Math.PI/2,r=k%2?1.7:4;q[k?'lineTo':'moveTo'](x+Math.cos(a)*r,y+Math.sin(a)*r)}q.closePath();q.fill()}}
+  q.restore();
   q.fillStyle='#ffd4c641';q.fillRect(0,0,PW,1);q.fillStyle='#22081728';q.fillRect(0,PH-2,PW,2);
   return c
 }
@@ -381,155 +325,98 @@ function drawPaper(left=paperState[0],right=paperState[1]){
   }
   pc.restore()
 }
-function stopPaperFrame(){if(paperFrame)cancelAnimationFrame(paperFrame);paperFrame=0;paperTime=0}
-function renderPaperAt(side,p){const a=[...paperState];a[side]=p;drawPaper(...a)}
-function aimPaper(side,target){
-  // A tear cannot undo itself if the finger reverses direction.
-  paperSide=side;paperGoal[side]=Math.max(paperGoal[side],clamp(target,0,PEEL));
-  if(reduced){renderPaperAt(side,paperGoal[side]);return}
-  if(paperFrame)return;
-  function follow(now){
-    paperFrame=0;const dt=paperTime?Math.min(34,now-paperTime):16;paperTime=now;
-    const delta=paperGoal[paperSide]-paperState[paperSide];
-    if(delta<.0015){renderPaperAt(paperSide,paperGoal[paperSide]);paperTime=0;return}
-    renderPaperAt(paperSide,paperState[paperSide]+delta*(1-Math.exp(-dt/28)));
-    paperFrame=requestAnimationFrame(follow)
-  }
-  paperFrame=requestAnimationFrame(follow)
-}
-function finishPaper(side){
-  stopPaperFrame();
-  if(reduced||paperState[side]>=1){renderPaperAt(side,1);paperGoal[side]=1;return Promise.resolve()}
-  const start=paperState[side],duration=Math.max(650,1350*(1-start));
-  return new Promise(resolve=>{let begin;function frame(now){
-    begin??=now;const t=clamp((now-begin)/duration);
-    const motion=start>.02?1.05*t+.9*t*t-.95*t*t*t:ease(t);
-    renderPaperAt(side,mix(start,1,motion));
-    if(t<1)requestAnimationFrame(frame);else{paperGoal[side]=1;resolve()}
-  }requestAnimationFrame(frame)})
-}
-drawPaper();
-drawBow(0,1);
-const stages=[
-{label:'Untie the ribbon',hint:'Grab either ribbon end and pull it sideways.',sub:'Something special is waiting inside.',cls:'untied'},
-{label:'Tear the wrapping',hint:'Grab the paper and pull left to tear it.',sub:'One ribbon down… what could it be?',cls:'left-torn'},
-{label:'Peel away the rest',hint:'Pull the remaining paper to the right.',sub:'It’s almost time to find out.',cls:'right-torn'},
-{label:'Lift the lid',hint:'Swipe up, or tap to open the box.',sub:'A little box… with a big surprise.',cls:'box-open'},
-{label:'Reveal your surprise',hint:'Open the note to see what’s inside.',sub:'Ready? No peeking until now.',cls:'note-open'}];
-function setStep(){const item=stages[step];advance.textContent=item.label;hit.setAttribute('aria-label',item.label);el('hint').textContent=item.hint;el('sub').textContent=item.sub;document.querySelectorAll('.progress i').forEach((p,i)=>p.classList.toggle('done',i<step))}
-function populate(){el('show').textContent=payload.show;el('venue').textContent=payload.venue;el('city').textContent=payload.city;el('date').textContent=payload.date;el('time').textContent=payload.time;el('section').textContent=payload.section;el('message').textContent=payload.message;el('signature').textContent=payload.signature;el('seats').replaceChildren(...payload.seats.map(s=>{const seat=document.createElement('span');seat.className='seat';seat.textContent=s;return seat}))}
-const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
-async function next(){if(busy||!payload||step>=stages.length)return;busy=true;drag=null;gift.classList.remove('drag-left','drag-right','drag-ribbon','drag-lid');gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');advance.disabled=true;hit.disabled=true;if(step===0){el('hint').textContent='Watch the ribbon slip away…';await finishBow()}else if(step===1||step===2){el('hint').textContent='Watch the paper tear and peel away…';await finishPaper(step-1)}gift.classList.add(stages[step].cls);document.querySelectorAll('.progress i')[step].classList.add('done');await wait(step<=2?160:step===3?1550:720);step++;if(step===stages.length){wrapped.hidden=true;reveal.hidden=false;celebrate();el('revealTitle').focus({preventScroll:true});window.scrollTo(0,0)}else{setStep();hit.disabled=false;advance.disabled=false}busy=false}
-function reset(){step=0;busy=false;drag=null;gift.className='gift';stopBowFrame();bowTarget=0;drawBow(0,1);stopPaperFrame();paperGoal.fill(0);drawPaper(0,0);ignoreClick=false;gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');reveal.hidden=true;wrapped.hidden=false;hit.disabled=false;advance.disabled=false;document.querySelector('.confetti').replaceChildren();setStep();advance.focus({preventScroll:true});window.scrollTo(0,0)}
-advance.addEventListener('click',next);hit.addEventListener('click',()=>{if(ignoreClick){ignoreClick=false;return}next()});
-const dragClass=['','','','drag-lid',''];
-hit.addEventListener('contextmenu',e=>e.preventDefault());
 
-hit.addEventListener('pointerdown',e=>{if(busy||step===4)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,progress:step===0?bowTarget:step<=2?paperGoal[step-1]:0,direction:0};try{hit.setPointerCapture(e.pointerId)}catch{};if(dragClass[step])gift.classList.add(dragClass[step])});
-hit.addEventListener('pointermove',e=>{
-  if(!drag||drag.id!==e.pointerId)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-  if(step===0){
-    if(!drag.direction&&Math.hypot(dx,dy)>5){drag.direction=drag.progress>.05?bowDirection:(dx<0?-1:1)}
-    if(drag.direction){const distance=Math.max(0,dx*drag.direction,dy*.62);const progress=clamp(drag.progress+distance/145);aimBow(Math.min(progress,.63),drag.direction);if(progress>=.63){ignoreClick=true;setTimeout(()=>ignoreClick=false,500);next()}}
-    return
-  }
-  if(step===1||step===2){
-    const outward=(step===1?-dx:dx),distance=Math.max(0,outward,dy*.72,-dy*.40);
-    const progress=clamp(drag.progress+distance/145);
-    aimPaper(step-1,progress);
-    if(progress>=PEEL){ignoreClick=true;setTimeout(()=>ignoreClick=false,500);next()}
-    return
-  }
-  let amount=-dy;
-  gift.style.setProperty('--pull',Math.max(0,Math.min(115,amount))+'px');
-  gift.style.setProperty('--lift',Math.max(0,Math.min(115,-dy))+'px');
-  gift.style.setProperty('--angle',(step===1?-Math.min(38,Math.max(0,amount)/3):Math.min(38,Math.max(0,amount)/3))+'deg')
+const config={
+ present:{title:'Wrapped present',stages:[{label:'Untie the ribbon',hint:'Pull either end of the ribbon sideways.',dir:'either',threshold:.63,distance:145,ms:1250},{label:'Tear the wrapping',hint:'Pull the paper out to the left.',dir:'left',threshold:.76,distance:145,ms:1120},{label:'Peel away the rest',hint:'Pull the remaining paper to the right.',dir:'right',threshold:.76,distance:145,ms:1120},{label:'Lift the lid',hint:'Lift the lid with an upward swipe.',dir:'up',threshold:.63,distance:130,ms:820},{label:'Open the note',hint:'Pull the note upwards.',dir:'up',threshold:.59,distance:105,ms:700}]},
+ letter:{title:'Sealed letter',stages:[{label:'Break the wax seal',hint:'Pull across the wax seal to break it.',dir:'either',threshold:.65,distance:65,ms:680},{label:'Unfold the top',hint:'Pull upwards to unfold the top of the letter.',dir:'up',threshold:.65,distance:118,ms:850},{label:'Unfold the rest',hint:'Pull downwards to open the final fold.',dir:'down',threshold:.65,distance:115,ms:850}]},
+ envelope:{title:'Gift envelope',stages:[{label:'Open the flap',hint:'Swipe up to lift the envelope flap.',dir:'up',threshold:.65,distance:100,ms:850},{label:'Pull out the card',hint:'Slide the card up and out of the envelope.',dir:'up',threshold:.65,distance:150,ms:1000}]},
+ scratch:{title:'Scratch reveal',stages:[{label:'Scratch the foil',hint:'Rub the gold panel with your finger, or tap the button.',dir:'scratch',threshold:.56,ms:900}]}
+};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let mode='present',stage=0,value=0,goal=0,direction=1,frame=0,drag=null,busy=false,ignoreClick=false,version=0,resetClick=0;const btn=el('advance'),hit=el('hit'),scratchCanvas=el('scratchCanvas'),sc=scratchCanvas.getContext('2d'),cells=new Uint8Array(25*12);let lastScratch=null;
+function updateUI(){
+ const c=config[mode],s=c.stages[stage],done=stage>=c.stages.length;
+ el('formatTitle').textContent=c.title;btn.textContent=done?'Wrap again':s.label;btn.disabled=busy;el('hint').textContent=done?'Your recipient has opened the gift. Wrap it again to replay.':s.hint;hit.setAttribute('aria-label',done?'Wrap again':s.label);hit.disabled=busy;hit.hidden=done;el('scene').classList.toggle('revealed',done);el('surface').setAttribute('aria-hidden',String(!done));
+ el('progress').replaceChildren(...c.stages.map((_,i)=>{const x=document.createElement('i');x.classList.toggle('done',i<stage);return x}));
+ document.querySelectorAll('.format').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.format===mode)));
+ for(const id of Object.keys(config))el(id).hidden=id!==mode||done;el('reveal').hidden=!done;
+}
+function stop(){if(frame)cancelAnimationFrame(frame);frame=0}
+function reset(newMode=mode){version++;stop();mode=newMode;stage=0;value=0;goal=0;direction=1;busy=false;drag=null;ignoreClick=false;lastScratch=null;if(mode==='scratch')paintFoil();updateUI();render()}
+function stageValue(i){return stage>i?1:stage===i?value:0}
+function render(){
+ if(mode==='present'){drawBow(stageValue(0),direction);drawPaper(stageValue(1),stageValue(2));let g=el('present');g.style.setProperty('--lid',stageValue(3));g.style.setProperty('--note',stageValue(4));g.classList.toggle('note-rise',stageValue(3)>.45)}
+ if(mode==='letter'){const g=el('letter');g.style.setProperty('--seal',stageValue(0));g.style.setProperty('--unfold',stageValue(1));g.style.setProperty('--unfold2',stageValue(2))}
+ if(mode==='envelope'){const g=el('envelope');g.style.setProperty('--flap',stageValue(0));g.style.setProperty('--slide',stageValue(1));g.classList.toggle('env-open',stageValue(0)>.52)}
+}
+function aim(p){goal=Math.max(goal,clamp(p));if(reduced){value=goal;render();return}if(frame)return;let last=0;function follow(t){frame=0;const dt=last?Math.min(34,t-last):16;last=t;const d=goal-value;if(d<.0015){value=goal;render();return}value+=d*(1-Math.exp(-dt/25));render();frame=requestAnimationFrame(follow)}frame=requestAnimationFrame(follow)}
+function finishStage(){
+ if(busy)return;const c=config[mode];if(stage>=c.stages.length){reset();return}busy=true;drag=null;stop();updateUI();const s=c.stages[stage],start=value,mine=version,duration=reduced?0:Math.max(460,s.ms*(1-start)),scratch=mode==='scratch';let begin;
+ function done(){if(mine!==version)return;value=1;if(!scratch)render();else sc.clearRect(0,0,500,226);stage++;value=0;goal=0;busy=false;updateUI();render()}
+ function tick(t){if(mine!==version)return;begin??=t;const p=duration?clamp((t-begin)/duration):1;
+ if(scratch){sc.globalCompositeOperation='destination-out';sc.fillStyle='#000';sc.fillRect(0,0,500*ease(p),226);sc.globalCompositeOperation='source-over'}else{const motion=start>.03?1.13*p+.74*p*p-.87*p*p*p:ease(p);value=mix(start,1,motion);render()}
+ if(p>=1){frame=0;done()}else frame=requestAnimationFrame(tick)}
+ frame=requestAnimationFrame(tick)
+}
+function paintFoil(){cells.fill(0);lastScratch=null;sc.globalCompositeOperation='source-over';sc.clearRect(0,0,500,226);const g=sc.createLinearGradient(0,0,500,226);g.addColorStop(0,'#a57b48');g.addColorStop(.23,'#dfbc7e');g.addColorStop(.43,'#f4dda5');g.addColorStop(.67,'#b58e50');g.addColorStop(.83,'#ead3a3');g.addColorStop(1,'#a28050');sc.fillStyle=g;sc.fillRect(0,0,500,226);sc.strokeStyle='#fff6d62a';sc.lineWidth=1;for(let x=-226;x<500;x+=13){sc.beginPath();sc.moveTo(x,0);sc.lineTo(x+226,226);sc.stroke()}sc.strokeStyle='#74552b60';sc.lineWidth=2;sc.strokeRect(13,13,474,200);sc.fillStyle='#795827';sc.textAlign='center';sc.font='bold 23px Georgia';sc.fillText('Scratch here',250,113);sc.font='13px system-ui';sc.fillText('to reveal your gift',250,137)}
+function scratchAt(e){
+ const r=scratchCanvas.getBoundingClientRect();if(!r.width)return;
+ const x=(e.clientX-r.left)*500/r.width,y=(e.clientY-r.top)*226/r.height;if(x<-35||y<-35||x>535||y>261){lastScratch=null;return}
+ sc.globalCompositeOperation='destination-out';sc.lineCap='round';sc.lineJoin='round';sc.strokeStyle='#000';sc.fillStyle='#000';sc.lineWidth=53;sc.beginPath();if(lastScratch){sc.moveTo(...lastScratch);sc.lineTo(x,y);sc.stroke()}sc.beginPath();sc.arc(x,y,26,0,Math.PI*2);sc.fill();sc.globalCompositeOperation='source-over';
+ const a=lastScratch||[x,y],dx=x-a[0],dy=y-a[1],n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/12));for(let i=0;i<=n;i++){const px=a[0]+dx*i/n,py=a[1]+dy*i/n;for(let cy=0;cy<12;cy++)for(let cx=0;cx<25;cx++){const qx=(cx+.5)*20,qy=(cy+.5)*226/12;if(Math.hypot(qx-px,qy-py)<30)cells[cy*25+cx]=1}}
+ lastScratch=[x,y];value=cells.reduce((sum,v)=>sum+v,0)/cells.length;goal=value;if(value>=config.scratch.stages[0].threshold){ignoreClick=true;setTimeout(()=>ignoreClick=false,500);finishStage()}
+}
+hit.addEventListener('contextmenu',e=>e.preventDefault());
+hit.addEventListener('pointerdown',e=>{if(busy||stage>=config[mode].stages.length)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,base:goal,moved:false};try{hit.setPointerCapture(e.pointerId)}catch{}if(mode==='scratch'){lastScratch=null;scratchAt(e)}});
+hit.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId||busy)return;const s=config[mode].stages[stage],dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>8)drag.moved=true;if(mode==='scratch'){scratchAt(e);return}let d=0;if(s.dir==='either'){if(drag.base<.03&&Math.hypot(dx,dy)>5&&mode==='present')direction=dx<0?-1:1;d=mode==='present'?Math.max(dx*direction,Math.abs(dy)*.4):Math.hypot(dx,dy)}else if(s.dir==='left')d=Math.max(-dx,dy*.68);else if(s.dir==='right')d=Math.max(dx,dy*.68);else if(s.dir==='up')d=-dy;else if(s.dir==='down')d=dy;
+ const p=clamp(drag.base+Math.max(0,d)/s.distance);aim(Math.min(p,s.threshold));if(p>=s.threshold){ignoreClick=true;setTimeout(()=>ignoreClick=false,500);finishStage()}});
+function stopDrag(e,cancel){if(!drag||drag.id!==e.pointerId)return;let moved=drag.moved;drag=null;lastScratch=null;if(moved||cancel||mode==='scratch'){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}}
+hit.addEventListener('pointerup',e=>stopDrag(e,false));hit.addEventListener('pointercancel',e=>stopDrag(e,true));hit.addEventListener('click',()=>{if(ignoreClick||mode==='scratch'){ignoreClick=false;return}finishStage()});btn.addEventListener('click',finishStage);el('reset').addEventListener('click',()=>reset());document.querySelectorAll('.format').forEach(b=>b.addEventListener('click',()=>reset(b.dataset.format)));reset('present');
+// Creator state is local and never transmitted.
+let editorStep=0,attachmentUrl=null,attachmentFile=null;
+const recipient=el('recipient'),sender=el('sender'),giftTitle=el('giftTitle'),giftMessage=el('giftMessage');
+function syncGift(){
+ const who=recipient.value.trim(),from=sender.value.trim(),title=giftTitle.value.trim()||'A special surprise',outside=el('occasion').value;
+ el('revealTo').textContent=who?'For '+who:outside==='Just because'?'A surprise for you':outside;
+ el('revealTitle').textContent=title;el('revealMessage').textContent=giftMessage.value.trim();
+ el('revealFrom').textContent=from?'Love, '+from:'With love ♥';
+ document.querySelector('.note').textContent=who?'For '+who:'A little something just for you…';
+ document.querySelector('.letter-inside').textContent=who?'For '+who:'A little surprise for you.';
+ document.querySelector('.env-card').replaceChildren(document.createTextNode(who?'For '+who:'A gift for you'),Object.assign(document.createElement('small'),{textContent:outside}));
+ document.querySelector('.scratch-message').textContent=title;
+ el('reviewStyle').textContent=config[mode].title;el('reviewOccasion').textContent=outside;el('reviewTheme').textContent=chosenTheme[0].toUpperCase()+chosenTheme.slice(1);el('reviewRecipient').textContent=who||'Someone special';el('reviewFile').textContent=attachmentFile?.name||'None';
+}
+function openStep(n){
+ editorStep=Math.max(0,Math.min(3,n));
+ document.querySelectorAll('.step-panel').forEach(panel=>panel.hidden=Number(panel.dataset.panel)!==editorStep);
+ document.querySelectorAll('.step-tab').forEach(tab=>{let i=+tab.dataset.step;tab.classList.toggle('active',i===editorStep);tab.classList.toggle('complete',i<editorStep);tab.setAttribute('aria-current',i===editorStep?'step':'false')});
+ el('backStep').disabled=editorStep===0;el('nextStep').textContent=editorStep===3?'Back to design':editorStep===2?'Review gift':'Continue';syncGift()
+}
+document.querySelectorAll('.step-tab').forEach(tab=>tab.addEventListener('click',()=>openStep(+tab.dataset.step)));
+el('nextStep').addEventListener('click',()=>openStep(editorStep===3?1:editorStep+1));
+el('backStep').addEventListener('click',()=>openStep(editorStep-1));
+document.querySelectorAll('.theme-chip').forEach(chip=>chip.addEventListener('click',()=>{
+ chosenTheme=chip.dataset.theme;el('scene').dataset.theme=chosenTheme;
+ document.querySelectorAll('.theme-chip').forEach(x=>x.setAttribute('aria-pressed',String(x===chip)));
+ printTexture=null;reset();syncGift()
+}));
+el('pattern').addEventListener('change',()=>{chosenPattern=el('pattern').value;printTexture=null;reset()});
+document.querySelectorAll('.format').forEach(button=>button.addEventListener('click',syncGift));
+[recipient,sender,giftTitle,giftMessage,el('occasion')].forEach(input=>input.addEventListener('input',syncGift));
+function clearAttachment(){
+ if(attachmentUrl)URL.revokeObjectURL(attachmentUrl);attachmentUrl=null;attachmentFile=null;
+ el('revealFile').hidden=true;el('revealFile').removeAttribute('href');el('revealImage').hidden=true;el('revealImage').removeAttribute('src');
+ el('removeFile').hidden=true;el('attachment').value='';el('fileStatus').textContent='Files stay on your device in this preview.';el('fileStatus').classList.remove('error');syncGift();
+}
+el('attachment').addEventListener('change',()=>{
+ const f=el('attachment').files[0];clearAttachment();if(!f)return;
+ if(!['application/pdf','image/jpeg','image/png','image/webp'].includes(f.type)||f.size>10*1024*1024){
+  el('fileStatus').textContent='Choose a PNG, JPEG, WebP or PDF file of 10 MB or less.';el('fileStatus').classList.add('error');return
+ }
+ attachmentFile=f;attachmentUrl=URL.createObjectURL(f);el('revealFile').href=attachmentUrl;el('revealFile').download=f.name;el('revealFile').hidden=false;
+ if(f.type.startsWith('image/')){el('revealImage').src=attachmentUrl;el('revealImage').hidden=false}
+ el('removeFile').hidden=false;el('fileStatus').textContent=f.name+' — ready for local preview';syncGift()
 });
-function stopDrag(e,cancel){
-  if(!drag||drag.id!==e.pointerId)return;
-  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,moved=Math.hypot(dx,dy)>15;
-  drag=null;gift.classList.remove(...dragClass.filter(Boolean));gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');
-  if(cancel){if(step===0&&bowTarget>=.63)next();return}
-  if(moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}
-  if(step===0){if(moved&&bowTarget>=.63){next()}else if(moved&&bowTarget>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
-  if(step===1||step===2){
-    const side=step-1;
-    if(paperGoal[side]>=PEEL){next();return}
-    if(moved&&paperGoal[side]>.025){el('hint').textContent='Keep pulling to tear the paper further…';advance.textContent='Finish tearing the paper'}
-    return
-  }
-  if(step===3&&dy<-45)next()
-}
-hit.addEventListener('pointerup',e=>stopDrag(e,false));hit.addEventListener('pointercancel',e=>stopDrag(e,true));
-el('reset').addEventListener('click',reset);
-el('download').addEventListener('click',()=>{const blob=new Blob([payload.pdf],{type:'application/pdf'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=payload.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)});
-function celebrate(){if(reduced)return;const root=document.querySelector('.confetti');root.replaceChildren();for(let i=0;i<56;i++){const x=document.createElement('i');x.style.setProperty('--x',Math.random()*100+'%');x.style.setProperty('--c',['#ffd99b','#f8e0c9','#c94f65','#fff5de'][i%4]);x.style.setProperty('--t',2+Math.random()*2+'s');x.style.setProperty('--d',Math.random()*.7+'s');x.style.setProperty('--drift',(Math.random()-.5)*200+'px');x.style.setProperty('--spin',Math.random()*850+'deg');root.append(x)}setTimeout(()=>root.replaceChildren(),5200)}
-if(!reduced){const root=document.querySelector('.snow');for(let i=0;i<25;i++){const s=document.createElement('i');s.style.setProperty('--x',Math.random()*100+'%');s.style.setProperty('--size',1+Math.random()*3+'px');s.style.setProperty('--speed',9+Math.random()*10+'s');s.style.setProperty('--delay',-Math.random()*20+'s');root.append(s)}}
-// Christmas 2026 begins at midnight UK time (GMT).
-// This is a presentation lock, not a cryptographic timed-release service.
-const CHRISTMAS_OPEN=Date.parse('2026-12-25T00:00:00Z');
-let clockBase=Date.now(),clockStart=performance.now(),clockChecked=Date.now(),trustedClock=false,countdownTimer=0;
-const giftClock=()=>trustedClock?clockBase+(performance.now()-clockStart):Date.now();
-async function syncGiftClock(){
-  // Prefer the same-origin HTTPS server's clock, without sending the
-  // private key in the URL fragment. A local preview can work offline.
-  if(location.protocol!=='https:'||typeof fetch!=='function')return;
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),2500);
-  try{
-    const before=performance.now();
-    const response=await fetch(location.pathname+'?gift-clock='+Date.now(),{method:'HEAD',cache:'no-store',credentials:'same-origin',signal:controller.signal});
-    const date=Date.parse(response.headers.get('date')||'');
-    if(response.ok&&Number.isFinite(date)){clockStart=performance.now();clockBase=date+(clockStart-before)/2;clockChecked=Date.now();trustedClock=true}
-  }catch(e){/* A device-clock fallback keeps the gift usable. */}
-  finally{clearTimeout(timeout);if(trustedClock)clockChecked=Date.now()-(performance.now()-clockStart)}
-}
-function showUnavailable(){el('loading').hidden=true;el('waitForChristmas').hidden=true;el('locked').hidden=false}
-async function openGift(keyBytes){
-  try{
-    const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt']);
-    const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(GIFT_DATA.iv)},key,decode(GIFT_DATA.data));
-    const len=new DataView(decrypted).getUint32(0);
-    if(len<1||len+4>=decrypted.byteLength)throw Error('Invalid gift');
-    payload=JSON.parse(new TextDecoder().decode(new Uint8Array(decrypted,4,len)));
-    payload.pdf=new Uint8Array(decrypted,4+len);
-    if(!payload.pdf.length||!payload.show)throw Error('Invalid gift');
-    populate();setStep();el('loading').hidden=true;el('waitForChristmas').hidden=true;wrapped.hidden=false
-  }catch(e){showUnavailable()}
-}
-function waitForChristmas(keyBytes){
-  const page=el('waitForChristmas');
-  let opening=false,refreshing=false;
-  const refresh=async()=>{if(opening||refreshing)return;refreshing=true;await syncGiftClock();refreshing=false;update()};
-  const onVisible=()=>{if(!document.hidden)refresh()};
-  const update=()=>{
-    if(opening)return true;
-    const remaining=CHRISTMAS_OPEN-giftClock();
-    if(remaining<=0){
-      opening=true;if(countdownTimer)clearInterval(countdownTimer);countdownTimer=0;
-      document.removeEventListener('visibilitychange',onVisible);
-      page.hidden=true;el('loading').hidden=false;openGift(keyBytes);return true
-    }
-    const sec=Math.ceil(remaining/1000);
-    const values=[Math.floor(sec/86400),Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60];
-    ['cdDays','cdHours','cdMinutes','cdSeconds'].forEach((id,i)=>{const value=String(values[i]).padStart(2,'0');if(el(id).textContent!==value)el(id).textContent=value});
-    page.hidden=false;el('loading').hidden=true;
-    // Resynchronise if the device has slept or its clock has changed.
-    if(trustedClock&&!document.hidden&&!refreshing&&Math.abs(Date.now()-clockChecked-(performance.now()-clockStart))>15000)refresh();
-    return false
-  };
-  if(!update()){countdownTimer=setInterval(update,250);document.addEventListener('visibilitychange',onVisible)}
-}
-async function init(){
-  try{
-    const keyBytes=decode(location.hash.slice(1));
-    if(keyBytes.length!==32||!crypto.subtle)throw Error('Missing private key');
-    await syncGiftClock();
-    // Do not decrypt or enable the unwrapping controls before Christmas.
-    waitForChristmas(keyBytes)
-  }catch(e){showUnavailable()}
-}
-init();
-</script>
-</body>
-</html>
+el('removeFile').addEventListener('click',clearAttachment);
+el('previewGift').addEventListener('click',()=>{reset();el('scene').scrollIntoView({behavior:reduced?'auto':'smooth',block:'center'});el('advance').focus({preventScroll:true})});
+openStep(0);
+</script></body></html>

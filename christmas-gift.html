@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#240d19">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta property="og:title" content="A Christmas surprise for you">
+<meta property="og:description" content="A little gift, wrapped with love.">
+<title>A Christmas Surprise</title>
+<style>
+:root{color-scheme:only light;--gold:#f6d49b;--cream:#fff4e2;--pink:#edc5bf;--wine:#4d1b2b;--shadow:#10060d;--paper:#a62d41;--grain:repeating-linear-gradient(136deg,#ffeed92b 0 1px,transparent 1px 6px,transparent 6px 12px)}
+*{box-sizing:border-box}
+html{min-height:100%;background:#200d17}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow-x:hidden;background:radial-gradient(ellipse at 50% 33%,#663647 0,#3c1c2e 42%,#1b0a14 85%);color:var(--cream);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer;touch-action:manipulation}
+[hidden]{display:none!important}
+.snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;background:#fff6dbb5;width:var(--size);height:var(--size);border-radius:50%;left:var(--x);animation:snow var(--speed) linear var(--delay) infinite}
+@keyframes snow{to{transform:translate(25px,105vh);opacity:.15}}
+.stage{width:min(100%,650px);padding:32px 22px 36px;text-align:center;position:relative;z-index:1}
+.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;font-weight:650;color:var(--gold)}
+h1,h2,p{margin:0}
+h1{font:normal clamp(2.5rem,9vw,4.5rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:13px 0 10px}
+.sub{font-size:1rem;line-height:1.5;color:var(--pink);min-height:1.6em}
+.gift-area{position:relative;height:350px;max-width:440px;margin:15px auto 0;display:grid;place-items:center;perspective:900px;touch-action:none;user-select:none;-webkit-user-select:none}
+.gift-area:before{content:"";position:absolute;inset:12% 0 8%;background:radial-gradient(ellipse,#ffe2ad22,transparent 67%);filter:blur(8px)}
+.floor{position:absolute;bottom:25px;width:72%;height:35px;border-radius:50%;background:#0a030b99;filter:blur(15px);z-index:0}
+.gift{position:relative;width:280px;height:218px;transform:translateY(22px);isolation:isolate;pointer-events:none;--pull:0px;--lift:0px}
+.keepsake{position:absolute;inset:42px 13px 3px;border:1px solid #c3996b;border-radius:4px 4px 10px 10px;background:linear-gradient(115deg,#ead3ad,#f5dfb8 55%,#c6a578);box-shadow:0 14px 22px #11040b80,inset -12px 0 17px #77532233}
+.keepsake:before{content:"";position:absolute;inset:15px 14px;border:1px solid #a98054aa;border-radius:4px;background:repeating-linear-gradient(45deg,#a980540a 0 1px,transparent 1px 5px)}
+.keepsake:after{content:"";position:absolute;top:11px;left:8%;width:84%;height:35px;border-radius:50%;background:#1c0c1b61;filter:blur(6px);opacity:0;transition:opacity .5s}
+.lid{position:absolute;z-index:2;left:6px;right:6px;top:17px;height:42px;transform-origin:50% 100%;border:1px solid #d0a774;background:linear-gradient(100deg,#f3d9b2,#e4cba4 55%,#ac865b);border-radius:5px 5px 1px 1px;box-shadow:0 5px 8px #8262426b;transition:transform .85s cubic-bezier(.22,.75,.25,1),opacity .65s}
+.lid:after{position:absolute;inset:8px 9px;content:"";border:1px solid #af8d6088;border-radius:3px}
+.paper-canvas{position:absolute;z-index:3;left:50%;top:-108px;width:500px;height:360px;transform:translateX(-50%);pointer-events:none;forced-color-adjust:none}
+.bow-canvas{position:absolute;z-index:5;left:50%;top:-108px;width:500px;height:360px;transform:translateX(-50%);pointer-events:none;forced-color-adjust:none}
+.gift.untied .bow-canvas{visibility:hidden}
+
+
+.gift.drag-lid .lid{transition:none;transform:translateY(calc(var(--lift) * -1))}
+
+
+.gift.box-open .lid{transform:translate(-68px,-115px) rotate(-28deg) rotateX(22deg);opacity:0}
+.gift.box-open .keepsake:after{opacity:1}
+.note{position:absolute;z-index:1;left:33px;right:33px;top:40px;height:130px;opacity:0;transform:translateY(17px) scale(.9);background:linear-gradient(130deg,#fff4dd,#e4c99f);color:#6c2936;border:1px solid #d9b277;box-shadow:0 8px 14px #2a0a1860;display:grid;place-items:center;border-radius:6px;transition:transform 1.1s cubic-bezier(.18,.8,.2,1) .3s,opacity .45s .3s}
+.note:before{content:"";position:absolute;inset:7px;border:1px solid #bd8d566b;border-radius:4px;pointer-events:none}
+.note-content{font:italic 1.13rem/1.4 Georgia,serif;padding:16px}
+.gift.box-open .note{opacity:1;transform:translateY(-101px) scale(1);z-index:3}
+.gift.note-open .note{transform:translateY(-160px) scale(1.17);opacity:0;transition:transform .7s,opacity .5s}
+.hit-area{position:absolute;inset:0;border:0;padding:0;background:transparent!important;z-index:9;border-radius:24px;width:100%;height:100%;touch-action:none;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;cursor:grab}.hit-area:active{background:transparent!important;cursor:grabbing}
+.hit-area:focus-visible{outline:2px dashed var(--gold);outline-offset:-8px}
+.action{border:0;border-radius:99px;background:linear-gradient(108deg,#ffe7b3,#d5a55f);color:#49202a;font-weight:750;padding:16px 26px;min-height:55px;box-shadow:0 7px 25px #e6b15c26;font-size:1rem;transition:transform .15s,opacity .2s}
+.action:active{transform:scale(.97)}.action:disabled{opacity:.5;cursor:default}
+.action:focus-visible,.secondary:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.hint{min-height:1.45rem;color:#f3cfc6ac;font-size:.84rem;margin:12px 0 0}
+.progress{display:flex;justify-content:center;gap:6px;margin-top:17px}.progress i{width:24px;height:3px;border-radius:4px;background:#ffd8b42b;transition:background .4s}.progress i.done{background:var(--gold)}
+.reveal{position:relative;animation:arrive .8s cubic-bezier(.2,.75,.35,1) both}
+@keyframes arrive{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.reveal h2{font:normal clamp(1.8rem,7vw,2.6rem)/1.12 Georgia,serif;margin:12px 0 22px}
+.ticket{position:relative;padding:20px;background:#fff3dc;color:#432031;border-radius:13px;box-shadow:0 20px 50px #1b070f90;max-width:440px;margin:0 auto;border:1px solid #fff0d5}
+.ticket:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#8f593018 0 1px,transparent 1px 5px);opacity:.3;pointer-events:none}
+.ticket-inner{position:relative;border:1px solid #d2ad88;border-radius:5px;padding:26px 15px 20px}
+.ticket-head{font-size:.72rem;letter-spacing:.15em;font-weight:750;text-transform:uppercase;color:#8d5260}
+.show{font:italic clamp(3.2rem,12vw,4.4rem)/.97 Georgia,serif;letter-spacing:-.06em;color:#8d263b;margin:17px 0 14px}
+.venue{font-size:1.03rem;font-weight:750}.city{color:#79545e;font-size:.9rem;margin:3px 0}
+.details{border-top:1px dashed #b78a78;margin-top:23px;padding-top:20px;display:grid;gap:13px}
+.date{font:1.27rem/1.2 Georgia,serif}.time{font-size:1rem;color:#764e5a;margin:5px 0 0}
+.seats{display:flex;justify-content:center;gap:10px;margin:6px 0}.seat{display:inline-block;border-radius:4px;background:#ecd0b4;border:1px solid #cba088;padding:7px 13px;font:1.15rem Georgia,serif}
+.seat-label{font-weight:650;font-size:.82rem;color:#835360}.personal{margin:24px auto 18px;color:#ffe6e2;line-height:1.5}.sign{font:italic 1.36rem Georgia,serif;color:var(--gold);margin:8px 0 0}
+.secondary{min-height:44px;margin:10px 0 0;border:1px solid #ffd69770;color:#ffe6bd;border-radius:999px;background:transparent;padding:10px 22px;font-size:.87rem}
+.footer{margin-top:14px;color:#eac5c7a8;font-size:.77rem}
+.confetti{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}.confetti i{position:absolute;top:-20px;left:var(--x);width:8px;height:15px;background:var(--c);animation:fall var(--t) var(--d) ease-in both}
+@keyframes fall{to{transform:translate(var(--drift),108vh) rotate(var(--spin));opacity:0}}
+.lock{max-width:430px;margin:0 auto;padding:36px 22px;border:1px solid #b5907650;border-radius:15px;background:#331526}.lock h2{font:2rem Georgia,serif;margin:15px 0}.lock p{line-height:1.6;color:var(--pink)}
+
+.countdown-card{max-width:460px;margin:0 auto;padding:34px 23px 32px;border:1px solid #eec89148;border-radius:22px;background:radial-gradient(ellipse at 50% 2%,#6c3249a0,transparent 60%),linear-gradient(150deg,#482034e8,#2a1424f5);box-shadow:0 20px 65px #13071088}
+.countdown-card h2{font:normal clamp(2.15rem,9vw,3.15rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:14px 0;color:var(--cream)}
+.countdown-card .intro{color:var(--pink);font-size:1rem;line-height:1.55}
+.countdown-gift{font-size:3.1rem;line-height:1.2;margin:0 0 17px;filter:drop-shadow(0 6px 16px #e1b86e2c)}
+.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:27px 0 18px}
+.countdown-tile{min-width:0;border:1px solid #d9ab7540;border-radius:9px;background:#180b1755;padding:13px 2px 10px}
+.countdown-value{display:block;font:normal clamp(1.65rem,6.1vw,2.15rem)/1 Georgia,serif;font-variant-numeric:tabular-nums;color:var(--gold)}
+.countdown-unit{display:block;color:#f1c9c1b8;font-size:.65rem;margin-top:8px;letter-spacing:.035em}
+.countdown-date{font-size:.86rem;color:#f8dbb3;font-weight:650;line-height:1.5}
+.countdown-note{font:italic 1.02rem/1.5 Georgia,serif;color:#f4d7ca;margin-top:21px}
+
+@media(max-width:380px){.stage{padding:21px 14px}.gift-area{height:295px}.gift{transform:translateY(22px) scale(.85)}.ticket{padding:12px}.ticket-inner{padding:22px 12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.snow,.confetti{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div><div class="confetti" aria-hidden="true"></div>
+<main class="stage">
+<section id="loading" class="lock"><div class="eyebrow">A Christmas surprise</div><h2>Just a moment…</h2><p>Getting your gift ready.</p></section>
+<section id="locked" class="lock" hidden><div class="eyebrow">A Christmas surprise</div><h2>For someone special.</h2><p>This present is private. Open the full gift link you were sent to unwrap it.</p></section>
+<section id="waitForChristmas" class="countdown-card" hidden>
+<div class="countdown-gift" aria-hidden="true">🎁</div>
+<div class="eyebrow">Christmas Day · Just for you</div>
+<h2>No peeking,<br>my love.</h2>
+<p class="intro">Something special is waiting for you.<br>All will be revealed on Christmas Day.</p>
+<div class="countdown" role="timer" aria-label="Time until Christmas">
+<div class="countdown-tile"><span class="countdown-value" id="cdDays">00</span><span class="countdown-unit">Days</span></div>
+<div class="countdown-tile"><span class="countdown-value" id="cdHours">00</span><span class="countdown-unit">Hours</span></div>
+<div class="countdown-tile"><span class="countdown-value" id="cdMinutes">00</span><span class="countdown-unit">Minutes</span></div>
+<div class="countdown-tile"><span class="countdown-value" id="cdSeconds">00</span><span class="countdown-unit">Seconds</span></div>
+</div>
+<p class="countdown-date">Unlocks 25 December at midnight (UK time)</p>
+<p class="countdown-note">Good things come to those who wait… ♥</p>
+</section>
+<section id="wrapped" hidden>
+<div class="eyebrow">Christmas Day · Just for you</div>
+<h1 id="heading">Merry Christmas,<br>my love.</h1>
+<p class="sub" id="sub">Something special is waiting inside.</p>
+<div class="gift-area" id="giftArea">
+<div class="floor"></div>
+<div class="gift" id="gift" aria-hidden="true">
+<div class="keepsake"></div>
+<div class="note"><div class="note-content">Something to look<br>forward to together…</div></div>
+<div class="lid"></div>
+<canvas class="paper-canvas" id="paperCanvas" width="1000" height="720"></canvas>
+<canvas class="bow-canvas" id="bowCanvas" width="1000" height="720"></canvas>
+</div>
+<button id="hit" class="hit-area" aria-label="Untie the ribbon" type="button"></button>
+</div>
+<button class="action" id="advance" type="button">Untie the ribbon</button>
+<p class="hint" id="hint" aria-live="polite">Grab either ribbon end and pull it sideways.</p>
+<div class="progress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+</section>
+<section id="revealed" class="reveal" hidden>
+<div class="eyebrow">Your Christmas surprise</div>
+<h2 id="revealTitle" tabindex="-1">We're going to the theatre!</h2>
+<div class="ticket">
+<div class="ticket-inner">
+<p class="ticket-head">Two tickets to see</p>
+<h3 class="show" id="show" style="margin-top:17px;margin-bottom:14px"></h3>
+<p class="venue" id="venue"></p><p class="city" id="city"></p>
+<div class="details">
+<div><p class="date" id="date"></p><p class="time" id="time"></p></div>
+<div><p class="seat-label" id="section"></p><div class="seats" id="seats"></div></div>
+</div>
+</div>
+</div>
+<div class="personal"><p id="message"></p><p class="sign" id="signature"></p></div>
+<button class="action" id="download" type="button">Download our tickets (PDF)</button><br>
+<button class="secondary" id="reset" type="button">Wrap it back up</button>
+<p class="footer">Both original theatre tickets are included.</p>
+</section>
+<noscript><p>Open this gift in a browser with JavaScript enabled.</p></noscript>
+</main>
+<script src="gift-data.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),gift=el('gift'),area=el('giftArea'),hit=el('hit'),wrapped=el('wrapped'),reveal=el('revealed'),advance=el('advance');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const decode=(s)=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/').padEnd(Math.ceil(s.length/4)*4,'=')),c=>c.charCodeAt(0));
+let payload,step=0,busy=false,drag=null,ignoreClick=false;
+let bowProgress=0,bowDirection=1,bowTarget=0,bowFrame=0,bowFrameTime=0;
+const bow=el('bowCanvas'),ctx=bow.getContext('2d');
+const clamp=(n,min=0,max=1)=>Math.max(min,Math.min(max,n));
+const mix=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t*t*(3-2*t)};
+// Render a single fabric ribbon as a shaded, flexible strip along a
+// cubic spline. Each small section is shaded across the fabric's width.
+function sampleCurve(start,segments){
+  const points=[start];let prev=start;
+  for(const seg of segments){
+    const [a,b,end]=seg;
+    const len=Math.hypot(a[0]-prev[0],a[1]-prev[1])+Math.hypot(b[0]-a[0],b[1]-a[1])+Math.hypot(end[0]-b[0],end[1]-b[1]);
+    const n=Math.max(4,Math.ceil(len/4));
+    for(let i=1;i<=n;i++){const t=i/n,u=1-t;points.push([u*u*u*prev[0]+3*u*u*t*a[0]+3*u*t*t*b[0]+t*t*t*end[0],u*u*u*prev[1]+3*u*u*t*a[1]+3*u*t*t*b[1]+t*t*t*end[1]])}
+    prev=end
+  }
+  return points
+}
+function fabric(start,segments,widthAt,twistAt=()=>0){
+  const points=sampleCurve(start,segments);if(points.length<2)return;
+  const edges=points.map((v,i)=>{
+    const prev=points[Math.max(0,i-1)],next=points[Math.min(points.length-1,i+1)],dx=next[0]-prev[0],dy=next[1]-prev[1],len=Math.hypot(dx,dy)||1;
+    const t=i/(points.length-1),twist=twistAt(t),face=Math.cos(twist),half=widthAt(t)*(.28+.72*Math.abs(face))/2;
+    return {l:[v[0]-dy/len*half,v[1]+dx/len*half],r:[v[0]+dy/len*half,v[1]-dx/len*half],face}
+  });
+  // Use a handful of continuous strips for the satin shading rather
+  // than hundreds of individually painted quads. The cloth stays flat
+  // and smooth, while rendering much faster on mobile touch events.
+  function band(lo,hi,color){
+    ctx.fillStyle=color;ctx.beginPath();
+    const at=(q,t)=>[mix(q.l[0],q.r[0],t),mix(q.l[1],q.r[1],t)];
+    ctx.moveTo(...at(edges[0],lo));for(const q of edges)ctx.lineTo(...at(q,lo));
+    for(let i=edges.length-1;i>=0;i--)ctx.lineTo(...at(edges[i],hi));
+    ctx.closePath();ctx.fill()
+  }
+  ctx.save();ctx.shadowColor='#30101e58';ctx.shadowBlur=4;ctx.shadowOffsetY=2;band(0,1,'#a56e32');ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+  // Wide, subtle overlapping highlights make this read as flat satin,
+  // instead of a round metallic tube.
+  band(.022,.978,'#c69a53');band(.065,.94,'#d8b371');
+  band(.13,.88,'#e4c48b');band(.21,.80,'#eed29c');
+  band(.30,.72,'#f1d8a7');band(.41,.61,'#f4dcad');
+  ctx.restore()
+}
+function drawBow(progress,direction=bowDirection){
+  const p=clamp(progress);bowProgress=p;bowDirection=direction;if(!ctx)return;
+  const first=ease(p/.47),second=ease((p-.14)/.49),knot=ease((p-.30)/.33);
+  const unthread=ease((p-.31)/.32),raw=clamp((p-.63)/.37),r=raw*(.72+.28*raw),fly=180*ease((r-.66)/.34);
+  ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,500,360);
+  if(p>=1)return;
+  ctx.save();ctx.translate(250,120);ctx.scale(direction,1);
+  // One uninterrupted spline from the bottom of the package, along the
+  // ribbon's front, through the bow and out to the pulled free end.
+  // Its geometry evolves continuously across the knot-release point.
+  const front=[19*r+65*r*r+fly,206*(1-r)-41*r*r];
+  const join=[15*unthread+87*r+fly,6-15*unthread-42*r];
+  const end=[mix(43,174,first)+155*r+fly,mix(66,15,first)-25*r+27*Math.sin(Math.PI*r)];
+  const path=[
+    [[front[0]-24*r,front[1]-67*(1-r)-26*r],[join[0]-24*unthread-25*r,join[1]+mix(43,12,unthread)+14*r],join]
+  ];
+  function foldedLoop(parts,side,amount){
+    if(amount>=.995)return;
+    const k=1-amount,x=join[0],y=join[1];
+    parts.push([[x+side*29*k,y-20*k],[x+side*61*k,y-57*k],[x+side*76*k,y-28*k]],[[x+side*89*k,y+9*k],[x+side*47*k,y+21*k],join])
+  }
+  foldedLoop(path,1,first);
+  path.push([[join[0]+mix(12,46,first)+30*r,join[1]+mix(19,-18,first)-22*r],[107*first+mix(38,0,first)+135*r+fly,mix(40,-14,first)+46*Math.sin(Math.PI*r)],end]);
+  fabric(front,path,t=>mix(28,20,ease(t/.73))*(1-.10*Math.sin(t*Math.PI*2)*r),t=>.22*Math.sin(t*Math.PI*2)+r*(1.7*Math.sin(t*Math.PI*2.15)+.5*Math.sin(t*Math.PI*4.2)));
+  // The other loop and tail are fed back through the knot before the
+  // main ribbon leaves. They never fly off as separate pieces.
+  if(second<.995||knot<.995){
+    const retreat=1-ease((p-.18)/.45),left=[join[0]-41*retreat,join[1]+62*retreat];
+    const loop=[[[join[0]-33*retreat,join[1]+28*retreat],[join[0]-7*retreat,join[1]+18*retreat],join]];
+    foldedLoop(loop,-1,second);
+    fabric(left,loop,()=>20*(.35+.65*retreat),t=>.65*Math.sin(t*Math.PI)*(1-second));
+  }
+  const kw=31*(1-knot*.8),kh=24*(1-knot*.84);
+  if(knot<.995){ctx.save();ctx.globalAlpha=1-knot;ctx.translate(join[0],join[1]);ctx.rotate(.10+.24*knot);
+    const g=ctx.createLinearGradient(-kw/2,-kh/2,kw/2,kh/2);g.addColorStop(0,'#f9dda6');g.addColorStop(.48,'#e3bb78');g.addColorStop(1,'#ad7839');ctx.fillStyle=g;ctx.strokeStyle='#ae793d';ctx.lineWidth=.75;ctx.shadowColor='#38141d70';ctx.shadowBlur=3;
+    ctx.beginPath();ctx.moveTo(-kw*.42,-kh*.43);ctx.bezierCurveTo(-kw*.15,-kh*.53,kw*.13,-kh*.41,kw*.43,-kh*.50);ctx.bezierCurveTo(kw*.56,-kh*.18,kw*.48,kh*.22,kw*.40,kh*.43);ctx.bezierCurveTo(kw*.08,kh*.54,-kw*.17,kh*.38,-kw*.46,kh*.48);ctx.bezierCurveTo(-kw*.56,kh*.13,-kw*.51,-kh*.20,-kw*.42,-kh*.43);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo(-kw*.22,-kh*.38);ctx.bezierCurveTo(-kw*.32,-kh*.05,-kw*.05,kh*.20,-kw*.13,kh*.39);ctx.strokeStyle='#fff0bc65';ctx.lineWidth=1.2;ctx.stroke();ctx.restore()
+  }
+  ctx.restore()
+}
+function stopBowFrame(){
+  if(bowFrame){cancelAnimationFrame(bowFrame);bowFrame=0}
+  bowFrameTime=0
+}
+function aimBow(target,direction){
+  bowTarget=clamp(target);bowDirection=direction;
+  if(reduced){drawBow(bowTarget,direction);return}
+  if(bowFrame)return;
+  function follow(now){
+    bowFrame=0;
+    const dt=bowFrameTime?Math.min(34,now-bowFrameTime):16;bowFrameTime=now;
+    const delta=bowTarget-bowProgress;
+    if(Math.abs(delta)<.0015){drawBow(bowTarget);bowFrameTime=0;return}
+    drawBow(bowProgress+delta*(1-Math.exp(-dt/25)));
+    bowFrame=requestAnimationFrame(follow)
+  }
+  bowFrame=requestAnimationFrame(follow)
+}
+function finishBow(){
+  stopBowFrame();
+  if(reduced||bowProgress>=1){drawBow(1);bowTarget=1;return Promise.resolve()}
+  const start=bowProgress,duration=Math.max(850,1650*(1-start));
+  return new Promise(resolve=>{let begin;function frame(now){begin??=now;const t=clamp((now-begin)/duration);const motion=start>.03?1.15*t+.7*t*t-.85*t*t*t:ease(t);drawBow(mix(start,1,motion));if(t<1)requestAnimationFrame(frame);else{bowTarget=1;resolve()}}requestAnimationFrame(frame)})
+}
+
+// The paper is one continuous sheet until it tears. Each side has a
+// matching irregular fracture line, and the free portion curls over
+// the still-attached paper, exposing its pale unprinted reverse.
+const paper=el('paperCanvas'),pc=paper.getContext('2d');
+const paperState=[0,0],paperGoal=[0,0];
+let paperFrame=0,paperTime=0,paperSide=0;
+const PW=280,PH=206,PX=110,PY=120,PEEL=.76;
+const tornEdge=[-2,1,-3,2,0,-4,2,5,-2,0,-5,1,3,-2,5,-1,-4,3,0,4,-2,2,-3,1,-4,3,1,-2,4,0,-3,1,-1,2,-2];
+function seam(y){const i=clamp(y/PH,0,1)*(tornEdge.length-1),a=Math.floor(i);return PW/2+mix(tornEdge[a],tornEdge[Math.min(a+1,tornEdge.length-1)],i-a)}
+const paperRows=Array.from({length:69},(_,i)=>i*PH/68);
+let printTexture;
+function makePrint(){
+  const c=document.createElement('canvas');c.width=PW*2;c.height=PH*2;
+  const q=c.getContext('2d');q.scale(2,2);
+  const g=q.createLinearGradient(0,0,PW,PH);
+  g.addColorStop(0,'#ba3c50');g.addColorStop(.35,'#a92c43');g.addColorStop(.68,'#8a2339');g.addColorStop(1,'#721b31');q.fillStyle=g;q.fillRect(0,0,PW,PH);
+  const light=q.createRadialGradient(68,54,5,110,95,184);light.addColorStop(0,'#ffb4a41d');light.addColorStop(1,'#35071910');q.fillStyle=light;q.fillRect(0,0,PW,PH);
+  // Very fine diagonal fibre in the paper's printed surface.
+  q.lineWidth=.4;q.strokeStyle='#ffd0bb12';
+  for(let i=-PH;i<PW;i+=4){q.beginPath();q.moveTo(i,0);q.lineTo(i+PH,PH);q.stroke()}
+  const crease=q.createLinearGradient(0,28,0,43);crease.addColorStop(0,'#ffe1ca00');crease.addColorStop(.35,'#ffe1ca12');crease.addColorStop(.47,'#4d122b60');crease.addColorStop(.59,'#ef7a742d');crease.addColorStop(1,'#ef7a7400');q.fillStyle=crease;q.fillRect(0,28,PW,15);
+  q.fillStyle='#ffd4c641';q.fillRect(0,0,PW,1);q.fillStyle='#22081728';q.fillRect(0,PH-2,PW,2);
+  return c
+}
+function trace(q,points){q.beginPath();for(let i=0;i<points.length;i++){if(i)q.lineTo(...points[i]);else q.moveTo(...points[i])}q.closePath()}
+function strip(q,a,b,paint){if(a.length!==b.length)return;trace(q,a.concat([...b].reverse()));q.fillStyle=paint;q.fill()}
+function paintHalf(side,p){
+  if(p>=1)return;
+  const q=pc,dir=side===0?1:-1,outer=side===0?0:PW;
+  const t=clamp(p/PEEL),f=clamp((p-PEEL)/(1-PEEL)),depth=t*(PH+90);
+  // A diagonal advancing peel front: the tear runs down the centre
+  // from the top rather than dividing the entire sheet instantly.
+  const rows=paperRows.map(y=>{
+    const w=dir*(seam(y)-outer),fraction=ease((depth-y)/92);
+    const len=w*fraction,anchor=w-len;
+    const radius=7+8*(1-fraction)+3*Math.sin(y/PH*Math.PI);
+    // A cylindrical paper curl, followed by the flatter, reversed flap.
+    const turn=Math.min(2.78,len/radius);
+    return {y,w,len,anchor,radius,turn,fraction}
+  });
+  function pos(r,u){
+    const curved=Math.min(u,r.turn*r.radius),theta=curved/r.radius,tail=Math.max(0,u-curved);
+    const crumple=ease(f)*Math.min(1,u/Math.max(1,r.w));
+    const ripple=crumple*(8*Math.sin(r.y*.063+u*.037)+4*Math.cos(r.y*.11-u*.08));
+    const x=r.anchor+r.radius*Math.sin(theta)+tail*Math.cos(theta)+ripple;
+    const lift=r.radius*(1-Math.cos(theta))+tail*Math.sin(theta);
+    // The diagonal twist and wavy lip give the flap depth and flex.
+    const yy=r.y-lift*.38*(.55+.45*(1-r.y/PH))+(u/r.w)*Math.sin(r.y*.062+p*7)*2.4*r.fraction+crumple*9*Math.sin(u*.071+r.y*.045);
+    return [outer+dir*x,yy]
+  }
+  q.save();
+  if(f>0){
+    // Preserve the last curled shape and let that same paper tumble away.
+    const v=ease(f),ox=outer+dir*20,oy=PH*.5;
+    q.translate(ox-dir*(126*v+24*f),oy+90*f*f-16*Math.sin(Math.PI*f));
+    q.rotate(-dir*(.13*f+.65*v));q.scale(1-.46*v,1-.30*v);q.translate(-ox,-oy);
+    q.globalAlpha=1-ease((f-.66)/.34)
+  }
+  // Outer rounded corners remain on the printed paper, like the package.
+  const outside=rows.map(r=>[outer+dir*(r.y<6?6*(1-r.y/6)**2:r.y>PH-9?9*((r.y-PH+9)/9)**2:0),r.y]);
+  const anchor=rows.map(r=>[outer+dir*(r.anchor+(r.fraction<.001?.4:0)),r.y]);
+  if(rows.some(r=>r.anchor>1)){
+    q.save();trace(q,outside.concat([...anchor].reverse()));q.clip();
+    q.drawImage(printTexture,0,0,PW,PH);q.restore()
+  }
+  const lip=rows.map(r=>pos(r,r.len));
+  if(p>0){
+    // Soft contact shadow falls on both the remaining print and the exposed box.
+    q.save();q.shadowColor='#280b1880';q.shadowBlur=7;q.shadowOffsetX=-dir*3;q.shadowOffsetY=5;
+    strip(q,anchor,lip,'#63203750');q.restore();
+    // Draw the folded material from its attachment to its free edge.
+    // Bands follow the changing bend; no rigid halves or abrupt clipping.
+    const angles=[0,.28,.62,1.02,1.38,1.61,1.83,2.1,2.38,2.62,2.78];
+    const shades=['#a7374b','#b64a58','#ca6870','#d68d88','#cfaaa0','#d8bfa9','#efdbc2','#f1e2ca','#e7d3b9','#d7bca2'];
+    for(let i=0;i<angles.length-1;i++){
+      const a=rows.map(r=>pos(r,Math.min(r.len,r.radius*angles[i])));
+      const b=rows.map(r=>pos(r,Math.min(r.len,r.radius*angles[i+1]+.35)));
+      strip(q,a,b,shades[i])
+    }
+    // Inside of the detached flap. Use subtle diagonal wrinkles and
+    // tonal variation instead of a solid pale slab.
+    const turned=rows.map(r=>pos(r,Math.min(r.len,r.turn*r.radius)));
+    const reverse=q.createLinearGradient(outer-dir*130,0,outer+dir*65,PH);
+    reverse.addColorStop(0,'#c7af98');reverse.addColorStop(.33,'#eee0ca');reverse.addColorStop(.59,'#e3cdb1');reverse.addColorStop(.83,'#f6e7cf');reverse.addColorStop(1,'#cfb39b');
+    strip(q,turned,lip,reverse);
+    q.save();trace(q,turned.concat([...lip].reverse()));q.clip();
+    q.lineWidth=.7;for(let i=0;i<7;i++){const z=(i+1)/8;q.beginPath();rows.forEach((r,j)=>{const k=pos(r,mix(r.turn*r.radius,r.len,z));if(j)q.lineTo(...k);else q.moveTo(...k)});q.strokeStyle=i%2?'#8d654d27':'#fff2d65c';q.stroke()}
+    q.restore();
+    // White paper fibres at the newly ripped edge. The intact portion
+    // has no white line, so the fracture becomes visible as it travels.
+    q.beginPath();let started=false;
+    rows.forEach(r=>{if(r.fraction<.025)return;const a=pos(r,r.len);if(!started){q.moveTo(...a);started=true}else q.lineTo(...a)});
+    q.lineWidth=1.25;q.strokeStyle='#fff0d8';q.stroke();
+    // Tiny angled creases at the lifted edge follow the same bend.
+    for(let i=2;i<rows.length-2;i+=3){const r=rows[i];if(r.fraction<.12)continue;const a=pos(r,r.len),b=pos(rows[i+1],Math.max(0,rows[i+1].len-3.5-(i%4)));q.beginPath();q.moveTo(...a);q.lineTo(...b);q.strokeStyle='#f5e7cfb0';q.lineWidth=.7;q.stroke()}
+  }
+  q.restore()
+}
+function drawPaper(left=paperState[0],right=paperState[1]){
+  paperState[0]=clamp(left);paperState[1]=clamp(right);if(!pc)return;
+  pc.setTransform(2,0,0,2,0,0);pc.clearRect(0,0,500,360);
+  if(left>=1&&right>=1)return;
+  printTexture??=makePrint();
+  pc.save();pc.translate(PX,PY);
+  if(!left&&!right){
+    pc.save();pc.beginPath();pc.roundRect(0,0,PW,PH,[6,6,9,9]);pc.clip();pc.drawImage(printTexture,0,0,PW,PH);pc.restore()
+  }else{
+    // The intact opposite side is beneath the lifted flap.
+    if(left<1&&left>0){paintHalf(1,right);paintHalf(0,left)}
+    else{paintHalf(0,left);paintHalf(1,right)}
+    // The matching exposed torn edge of the other half.
+    if(left>0&&right===0){
+      pc.beginPath();const depth=clamp(left/PEEL)*(PH+90);let started=false;
+      for(const y of paperRows){if(y>depth-5)break;if(!started){pc.moveTo(seam(y),y);started=true}else pc.lineTo(seam(y),y)}
+      pc.strokeStyle='#f1d8bc';pc.lineWidth=1;pc.stroke()
+    }
+  }
+  pc.restore()
+}
+function stopPaperFrame(){if(paperFrame)cancelAnimationFrame(paperFrame);paperFrame=0;paperTime=0}
+function renderPaperAt(side,p){const a=[...paperState];a[side]=p;drawPaper(...a)}
+function aimPaper(side,target){
+  // A tear cannot undo itself if the finger reverses direction.
+  paperSide=side;paperGoal[side]=Math.max(paperGoal[side],clamp(target,0,PEEL));
+  if(reduced){renderPaperAt(side,paperGoal[side]);return}
+  if(paperFrame)return;
+  function follow(now){
+    paperFrame=0;const dt=paperTime?Math.min(34,now-paperTime):16;paperTime=now;
+    const delta=paperGoal[paperSide]-paperState[paperSide];
+    if(delta<.0015){renderPaperAt(paperSide,paperGoal[paperSide]);paperTime=0;return}
+    renderPaperAt(paperSide,paperState[paperSide]+delta*(1-Math.exp(-dt/28)));
+    paperFrame=requestAnimationFrame(follow)
+  }
+  paperFrame=requestAnimationFrame(follow)
+}
+function finishPaper(side){
+  stopPaperFrame();
+  if(reduced||paperState[side]>=1){renderPaperAt(side,1);paperGoal[side]=1;return Promise.resolve()}
+  const start=paperState[side],duration=Math.max(650,1350*(1-start));
+  return new Promise(resolve=>{let begin;function frame(now){
+    begin??=now;const t=clamp((now-begin)/duration);
+    const motion=start>.02?1.05*t+.9*t*t-.95*t*t*t:ease(t);
+    renderPaperAt(side,mix(start,1,motion));
+    if(t<1)requestAnimationFrame(frame);else{paperGoal[side]=1;resolve()}
+  }requestAnimationFrame(frame)})
+}
+drawPaper();
+drawBow(0,1);
+const stages=[
+{label:'Untie the ribbon',hint:'Grab either ribbon end and pull it sideways.',sub:'Something special is waiting inside.',cls:'untied'},
+{label:'Tear the wrapping',hint:'Grab the paper and pull left to tear it.',sub:'One ribbon down… what could it be?',cls:'left-torn'},
+{label:'Peel away the rest',hint:'Pull the remaining paper to the right.',sub:'It’s almost time to find out.',cls:'right-torn'},
+{label:'Lift the lid',hint:'Swipe up, or tap to open the box.',sub:'A little box… with a big surprise.',cls:'box-open'},
+{label:'Reveal your surprise',hint:'Open the note to see what’s inside.',sub:'Ready? No peeking until now.',cls:'note-open'}];
+function setStep(){const item=stages[step];advance.textContent=item.label;hit.setAttribute('aria-label',item.label);el('hint').textContent=item.hint;el('sub').textContent=item.sub;document.querySelectorAll('.progress i').forEach((p,i)=>p.classList.toggle('done',i<step))}
+function populate(){el('show').textContent=payload.show;el('venue').textContent=payload.venue;el('city').textContent=payload.city;el('date').textContent=payload.date;el('time').textContent=payload.time;el('section').textContent=payload.section;el('message').textContent=payload.message;el('signature').textContent=payload.signature;el('seats').replaceChildren(...payload.seats.map(s=>{const seat=document.createElement('span');seat.className='seat';seat.textContent=s;return seat}))}
+const wait=ms=>new Promise(r=>setTimeout(r,reduced?0:ms));
+async function next(){if(busy||!payload||step>=stages.length)return;busy=true;drag=null;gift.classList.remove('drag-left','drag-right','drag-ribbon','drag-lid');gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');advance.disabled=true;hit.disabled=true;if(step===0){el('hint').textContent='Watch the ribbon slip away…';await finishBow()}else if(step===1||step===2){el('hint').textContent='Watch the paper tear and peel away…';await finishPaper(step-1)}gift.classList.add(stages[step].cls);document.querySelectorAll('.progress i')[step].classList.add('done');await wait(step<=2?160:step===3?1550:720);step++;if(step===stages.length){wrapped.hidden=true;reveal.hidden=false;celebrate();el('revealTitle').focus({preventScroll:true});window.scrollTo(0,0)}else{setStep();hit.disabled=false;advance.disabled=false}busy=false}
+function reset(){step=0;busy=false;drag=null;gift.className='gift';stopBowFrame();bowTarget=0;drawBow(0,1);stopPaperFrame();paperGoal.fill(0);drawPaper(0,0);ignoreClick=false;gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');reveal.hidden=true;wrapped.hidden=false;hit.disabled=false;advance.disabled=false;document.querySelector('.confetti').replaceChildren();setStep();advance.focus({preventScroll:true});window.scrollTo(0,0)}
+advance.addEventListener('click',next);hit.addEventListener('click',()=>{if(ignoreClick){ignoreClick=false;return}next()});
+const dragClass=['','','','drag-lid',''];
+hit.addEventListener('contextmenu',e=>e.preventDefault());
+
+hit.addEventListener('pointerdown',e=>{if(busy||step===4)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,progress:step===0?bowTarget:step<=2?paperGoal[step-1]:0,direction:0};try{hit.setPointerCapture(e.pointerId)}catch{};if(dragClass[step])gift.classList.add(dragClass[step])});
+hit.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(step===0){
+    if(!drag.direction&&Math.hypot(dx,dy)>5){drag.direction=drag.progress>.05?bowDirection:(dx<0?-1:1)}
+    if(drag.direction){const distance=Math.max(0,dx*drag.direction,dy*.62);const progress=clamp(drag.progress+distance/145);aimBow(Math.min(progress,.63),drag.direction);if(progress>=.63){ignoreClick=true;setTimeout(()=>ignoreClick=false,500);next()}}
+    return
+  }
+  if(step===1||step===2){
+    const outward=(step===1?-dx:dx),distance=Math.max(0,outward,dy*.72,-dy*.40);
+    const progress=clamp(drag.progress+distance/145);
+    aimPaper(step-1,progress);
+    if(progress>=PEEL){ignoreClick=true;setTimeout(()=>ignoreClick=false,500);next()}
+    return
+  }
+  let amount=-dy;
+  gift.style.setProperty('--pull',Math.max(0,Math.min(115,amount))+'px');
+  gift.style.setProperty('--lift',Math.max(0,Math.min(115,-dy))+'px');
+  gift.style.setProperty('--angle',(step===1?-Math.min(38,Math.max(0,amount)/3):Math.min(38,Math.max(0,amount)/3))+'deg')
+});
+function stopDrag(e,cancel){
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.x,dy=e.clientY-drag.y,moved=Math.hypot(dx,dy)>15;
+  drag=null;gift.classList.remove(...dragClass.filter(Boolean));gift.style.removeProperty('--pull');gift.style.removeProperty('--lift');
+  if(cancel){if(step===0&&bowTarget>=.63)next();return}
+  if(moved){ignoreClick=true;setTimeout(()=>ignoreClick=false,500)}
+  if(step===0){if(moved&&bowTarget>=.63){next()}else if(moved&&bowTarget>.03){el('hint').textContent='Keep pulling the ribbon to loosen the knot…';advance.textContent='Finish untying the ribbon'}return}
+  if(step===1||step===2){
+    const side=step-1;
+    if(paperGoal[side]>=PEEL){next();return}
+    if(moved&&paperGoal[side]>.025){el('hint').textContent='Keep pulling to tear the paper further…';advance.textContent='Finish tearing the paper'}
+    return
+  }
+  if(step===3&&dy<-45)next()
+}
+hit.addEventListener('pointerup',e=>stopDrag(e,false));hit.addEventListener('pointercancel',e=>stopDrag(e,true));
+el('reset').addEventListener('click',reset);
+el('download').addEventListener('click',()=>{const blob=new Blob([payload.pdf],{type:'application/pdf'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=payload.filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)});
+function celebrate(){if(reduced)return;const root=document.querySelector('.confetti');root.replaceChildren();for(let i=0;i<56;i++){const x=document.createElement('i');x.style.setProperty('--x',Math.random()*100+'%');x.style.setProperty('--c',['#ffd99b','#f8e0c9','#c94f65','#fff5de'][i%4]);x.style.setProperty('--t',2+Math.random()*2+'s');x.style.setProperty('--d',Math.random()*.7+'s');x.style.setProperty('--drift',(Math.random()-.5)*200+'px');x.style.setProperty('--spin',Math.random()*850+'deg');root.append(x)}setTimeout(()=>root.replaceChildren(),5200)}
+if(!reduced){const root=document.querySelector('.snow');for(let i=0;i<25;i++){const s=document.createElement('i');s.style.setProperty('--x',Math.random()*100+'%');s.style.setProperty('--size',1+Math.random()*3+'px');s.style.setProperty('--speed',9+Math.random()*10+'s');s.style.setProperty('--delay',-Math.random()*20+'s');root.append(s)}}
+// Christmas 2026 begins at midnight UK time (GMT).
+// This is a presentation lock, not a cryptographic timed-release service.
+const CHRISTMAS_OPEN=Date.parse('2026-12-25T00:00:00Z');
+let clockBase=Date.now(),clockStart=performance.now(),clockChecked=Date.now(),trustedClock=false,countdownTimer=0;
+const giftClock=()=>trustedClock?clockBase+(performance.now()-clockStart):Date.now();
+async function syncGiftClock(){
+  // Prefer the same-origin HTTPS server's clock, without sending the
+  // private key in the URL fragment. A local preview can work offline.
+  if(location.protocol!=='https:'||typeof fetch!=='function')return;
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),2500);
+  try{
+    const before=performance.now();
+    const response=await fetch(location.pathname+'?gift-clock='+Date.now(),{method:'HEAD',cache:'no-store',credentials:'same-origin',signal:controller.signal});
+    const date=Date.parse(response.headers.get('date')||'');
+    if(response.ok&&Number.isFinite(date)){clockStart=performance.now();clockBase=date+(clockStart-before)/2;clockChecked=Date.now();trustedClock=true}
+  }catch(e){/* A device-clock fallback keeps the gift usable. */}
+  finally{clearTimeout(timeout);if(trustedClock)clockChecked=Date.now()-(performance.now()-clockStart)}
+}
+function showUnavailable(){el('loading').hidden=true;el('waitForChristmas').hidden=true;el('locked').hidden=false}
+async function openGift(keyBytes){
+  try{
+    const key=await crypto.subtle.importKey('raw',keyBytes,'AES-GCM',false,['decrypt']);
+    const decrypted=await crypto.subtle.decrypt({name:'AES-GCM',iv:decode(GIFT_DATA.iv)},key,decode(GIFT_DATA.data));
+    const len=new DataView(decrypted).getUint32(0);
+    if(len<1||len+4>=decrypted.byteLength)throw Error('Invalid gift');
+    payload=JSON.parse(new TextDecoder().decode(new Uint8Array(decrypted,4,len)));
+    payload.pdf=new Uint8Array(decrypted,4+len);
+    if(!payload.pdf.length||!payload.show)throw Error('Invalid gift');
+    populate();setStep();el('loading').hidden=true;el('waitForChristmas').hidden=true;wrapped.hidden=false
+  }catch(e){showUnavailable()}
+}
+function waitForChristmas(keyBytes){
+  const page=el('waitForChristmas');
+  let opening=false,refreshing=false;
+  const refresh=async()=>{if(opening||refreshing)return;refreshing=true;await syncGiftClock();refreshing=false;update()};
+  const onVisible=()=>{if(!document.hidden)refresh()};
+  const update=()=>{
+    if(opening)return true;
+    const remaining=CHRISTMAS_OPEN-giftClock();
+    if(remaining<=0){
+      opening=true;if(countdownTimer)clearInterval(countdownTimer);countdownTimer=0;
+      document.removeEventListener('visibilitychange',onVisible);
+      page.hidden=true;el('loading').hidden=false;openGift(keyBytes);return true
+    }
+    const sec=Math.ceil(remaining/1000);
+    const values=[Math.floor(sec/86400),Math.floor(sec/3600)%24,Math.floor(sec/60)%60,sec%60];
+    ['cdDays','cdHours','cdMinutes','cdSeconds'].forEach((id,i)=>{const value=String(values[i]).padStart(2,'0');if(el(id).textContent!==value)el(id).textContent=value});
+    page.hidden=false;el('loading').hidden=true;
+    // Resynchronise if the device has slept or its clock has changed.
+    if(trustedClock&&!document.hidden&&!refreshing&&Math.abs(Date.now()-clockChecked-(performance.now()-clockStart))>15000)refresh();
+    return false
+  };
+  if(!update()){countdownTimer=setInterval(update,250);document.addEventListener('visibilitychange',onVisible)}
+}
+async function init(){
+  try{
+    const keyBytes=decode(location.hash.slice(1));
+    if(keyBytes.length!==32||!crypto.subtle)throw Error('Missing private key');
+    await syncGiftClock();
+    // Do not decrypt or enable the unwrapping controls before Christmas.
+    waitForChristmas(keyBytes)
+  }catch(e){showUnavailable()}
+}
+init();
+</script>
+</body>
+</html>
